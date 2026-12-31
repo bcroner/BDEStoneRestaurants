@@ -1,0 +1,35 @@
+services:
+  bdestone-bridge:
+    build: .
+    container_name: bdestone-bridge
+    command: ["bdestone_bridge_headless", "5570", "--headless"]
+    ports:
+      - "5570:5570/udp"
+    restart: unless-stopped
+
+  bdestone-storefront:
+    build: .
+    container_name: bdestone-storefront
+    depends_on:
+      - bdestone-bridge
+    working_dir: /data
+    command:
+      [
+        "bdestone",
+        "serve",
+        "--http-host", "0.0.0.0",
+        "--http-port", "8080",
+        "--udp-host", "bdestone-bridge",
+        "--udp-port", "5570",
+        "--ws-port", "8765",
+        "--speed", "18000"
+      ]
+    ports:
+      - "8080:8080"
+      - "8765:8765"
+    volumes:
+      - bdestone_data:/data
+    restart: unless-stopped
+
+volumes:
+  bdestone_data:

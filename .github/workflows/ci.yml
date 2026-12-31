@@ -37,3 +37,15 @@ jobs:
           bdestone appetizer
           bdestone dessert
           bdestone dinner --diet high_protein --dry-run
+
+  docker-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate docker-compose configuration
+        run: docker compose config -q
+
+      - name: Build Docker image
+        run: docker build -t bdestone-restaurants:ci .

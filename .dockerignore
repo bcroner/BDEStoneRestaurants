@@ -1,0 +1,13 @@
+.git
+.github
+__pycache__
+*.py[cod]
+*.sqlite
+*.db
+.pytest_cache
+dist
+build
+*.egg-info
+sim/third_party
+sim/bdestone_bridge
+sim/bdestone_bridge_headless
