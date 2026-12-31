@@ -23,7 +23,7 @@ class TestBDEStone(unittest.TestCase):
     def test_grababot_payload_structure(self) -> None:
         payload = build_grababot_payload(self.conn, "rd-kitchen-california-roll", "high_protein", "entree")
         self.assertEqual(payload["target_system"], "bcroner/GrabABot")
-        self.assertEqual(payload["kitchen_standard"], "bcroner/SophiesBakeries-Entry")
+        self.assertEqual(payload["kitchen_standard"], "bcroner/SophiesBakeries-Entry-8Pax")
         self.assertEqual(payload["station"], "seasonal")
         self.assertTrue(len(payload["execution_schedule"]) >= 3)
 
@@ -117,3 +117,29 @@ class TestBatchDinnerTickets(unittest.TestCase):
             self.assertIn("page-break-after:always", packet_text)
         finally:
             shutil.rmtree(out_dir, ignore_errors=True)
+
+class TestSophiesBakeries8PersonStandard(unittest.TestCase):
+    def test_all_catalog_primitives_covered(self) -> None:
+        from bdestone.catalog import RECIPES
+        from bdestone.standard import HOUSEHOLD_CAPACITY, get_standard_report
+        rep = get_standard_report(8)
+        self.assertEqual(rep["target_household_size"], HOUSEHOLD_CAPACITY)
+        covered = {
+            p for cap in rep["culinary_capabilities"]
+            for p in cap["grababot_primitives"]
+        }
+        for r in RECIPES:
+            for step in r["overnight_timeline"]:
+                self.assertIn(step["bot_action"], covered)
+
+    def test_8_guest_scaling(self) -> None:
+        from bdestone.cli import build_grababot_payload, init_db
+        conn = init_db()
+        p1 = build_grababot_payload(conn, "houstons-french-dip", "standard", guests=1)
+        p8 = build_grababot_payload(conn, "houstons-french-dip", "standard", guests=8)
+        conn.close()
+        self.assertEqual(p8["menu_price_usd"], round(p1["menu_price_usd"] * 8, 2))
+        self.assertEqual(
+            p8["ingredients_g"]["usda_prime_ribeye_roast_g"],
+            p1["ingredients_g"]["usda_prime_ribeye_roast_g"] * 8,
+        )
