@@ -4,7 +4,9 @@ from pathlib import Path
 from .cart import build_grocery_cart
 from .catalog import APPETIZERS, BEVERAGES, DESSERTS, GEAR_MANIFEST, RECIPES, SEASONALS_AND_SUSHI
 from .nutrition import calculate_nutrition
+from .pairings import recommend_pairing
 from .stream import stream_dinner_batch, stream_recipe
+from .ticket import write_station_ticket
 from .web import serve_storefront
 
 DB_PATH = Path("bdestone.sqlite")
@@ -92,6 +94,7 @@ def build_grababot_payload(conn: sqlite3.Connection, slug: str, diet: str, cours
         "home_cost_usd": row[4],
         "diet_profile": diet,
         "nutrition": calculate_nutrition(ing, diet),
+        "pairing": recommend_pairing(row[0], row[2], row[1]),
         "required_gear": json.loads(row[5]),
         "ingredients_g": ing,
         "execution_schedule": json.loads(row[7]),
@@ -99,8 +102,11 @@ def build_grababot_payload(conn: sqlite3.Connection, slug: str, diet: str, cours
 
 def main() -> None:
     parser = argparse.ArgumentParser(prog="bdestone")
-    parser.add_argument("command", choices=["seed", "list", "bar", "appetizer", "dessert", "seasonal", "prep", "shop", "nutrition", "cart", "grababot", "gear", "stream", "dinner", "add", "serve"])
+    parser.add_argument("command", choices=["seed", "list", "bar", "appetizer", "dessert", "seasonal", "prep", "shop", "nutrition", "cart", "grababot", "gear", "stream", "dinner", "add", "serve", "ticket", "pair"])
     parser.add_argument("--slug", default="houstons-french-dip")
+    parser.add_argument("--all", action="store_true")
+    parser.add_argument("--out-dir", default="tickets")
+    parser.add_argument("--pdf", action="store_true")
     parser.add_argument("--dish", default="")
     parser.add_argument("--concept", default="Custom BDEStone Concept")
     parser.add_argument("--category", choices=["kitchen", "bar", "appetizer", "dessert", "seasonal"], default="kitchen")
@@ -126,7 +132,25 @@ def main() -> None:
     args = parser.parse_args()
     conn = init_db()
 
-    if args.command == "add":
+    if args.command == "pair":
+        if args.all:
+            rows = conn.execute("SELECT slug, dish, category FROM recipes WHERE category != 'bar'").fetchall()
+            print(json.dumps([recommend_pairing(s, d, c) for s, d, c in rows], indent=2))
+        else:
+            row = conn.execute("SELECT slug, dish, category FROM recipes WHERE slug=?", (args.slug,)).fetchone()
+            if not row:
+                raise SystemExit(f"Unknown slug: {args.slug}")
+            print(json.dumps(recommend_pairing(row[0], row[1], row[2]), indent=2))
+    elif args.command == "ticket":
+        row = conn.execute("SELECT concept, swaps_json FROM recipes WHERE slug=?", (args.slug,)).fetchone()
+        if not row:
+            raise SystemExit(f"Unknown slug: {args.slug}")
+        payload = build_grababot_payload(conn, args.slug, args.diet)
+        html_path, pdf_path = write_station_ticket(payload, json.loads(row[1]), row[0], out_dir=Path(args.out_dir), export_pdf=args.pdf)
+        print(f"Generated station prep ticket HTML: {html_path}")
+        if pdf_path:
+            print(f"Generated station prep ticket PDF:  {pdf_path}")
+    elif args.command == "add":
         if args.json_file:
             recipe = json.loads(Path(args.json_file).read_text(encoding="utf-8"))
         else:

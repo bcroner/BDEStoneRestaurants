@@ -77,3 +77,11 @@ class TestCustomIngestionAndWeb(unittest.TestCase):
         from bdestone.web import HTML_PAGE
         self.assertIn("BDEStoneRestaurants v1.0.0", HTML_PAGE)
         self.assertIn("/api/dinner", HTML_PAGE)
+
+class TestSommelierPairings(unittest.TestCase):
+    def test_pairing_recommendations_and_savings(self) -> None:
+        from bdestone.pairings import recommend_pairing
+        p = recommend_pairing("houstons-french-dip", "Famous French Dip", "kitchen")
+        self.assertIn("Stag's Leap", p["wine_pairing"]["bottle"])
+        self.assertEqual(p["recommended_bdestone_cocktail_slug"], "hillstone-the-knickerbocker-manhattan")
+        self.assertGreater(p["flight_saved_usd"], 40.0)
