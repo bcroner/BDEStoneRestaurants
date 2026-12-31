@@ -1,4 +1,6 @@
+import re
 from typing import Any
+from .ingredients import lookup
 
 # Nutrient density per 100g: (kcal, protein_g, fat_g, carbs_g, allergens)
 NUTRIENT_PROFILES: list[tuple[str, tuple[float, float, float, float, list[str]]]] = [
@@ -61,7 +63,20 @@ NUTRIENT_PROFILES: list[tuple[str, tuple[float, float, float, float, list[str]]]
     ("kale", (49.0, 4.3, 0.9, 8.8, [])),
     ("spinach", (23.0, 2.9, 0.4, 3.6, [])),
     ("juice", (45.0, 0.7, 0.2, 10.4, [])),
+    ("chico_soda", (0.0, 0.0, 0.0, 0.0, [])),
 ]
+DEFAULT_PROFILE = (65.0, 2.0, 1.5, 10.0, [])
+ICE_OR_WATER = re.compile(r"(^|_)(ice|ice_cubes|water)_g$")
+
+def _profile_for(item: str) -> tuple[float, float, float, float, set[str]]:
+    row = lookup(item)
+    if row is not None:
+        return row.kcal, row.protein, row.fat, row.carbs, set(row.allergens)
+    hits = [(k, p) for k, p in NUTRIENT_PROFILES if k in item]
+    # The most specific keyword sets the macros ("buttermilk", not "butter");
+    # allergens are the union, so "panko_or_almond" reports both.
+    macros = max(hits, key=lambda h: len(h[0]))[1] if hits else DEFAULT_PROFILE
+    return *macros[:4], {a for _, p in hits for a in p[4]}
 
 def calculate_nutrition(ingredients_g: dict[str, float], diet: str = "standard") -> dict[str, Any]:
     total_g = 0.0
@@ -69,15 +84,11 @@ def calculate_nutrition(ingredients_g: dict[str, float], diet: str = "standard")
     allergens: set[str] = set()
 
     for item, grams in ingredients_g.items():
-        if "ice_g" in item or "water_g" in item:
+        if ICE_OR_WATER.search(item):
             total_g += grams
             continue
         total_g += grams
-        profile = (65.0, 2.0, 1.5, 10.0, [])
-        for keyword, candidate in NUTRIENT_PROFILES:
-            if keyword in item:
-                profile = candidate
-                break
+        profile = _profile_for(item)
         factor = grams / 100.0
         kcal += profile[0] * factor
         protein += profile[1] * factor

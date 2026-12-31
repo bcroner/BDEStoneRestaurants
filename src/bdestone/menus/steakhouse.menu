@@ -1,0 +1,226 @@
+@ capital-grille | The Capital Grille | Steakhouse
++ a | Pan-Fried Calamari with Hot Cherry Peppers | 24
+calamari 170, cherry_pepper 30, flour 30, garlic 6, butter 14, lemon_juice 8, parsley 3, neutral_oil 12
+2 marinate Soak rings in salted ice water; drain and dry
+0 air_fry Dredge and crisp at 210C for 6m
+0 skillet_sear Toss 30s in garlic butter with peppers and lemon
++ k | Porcini-Rubbed Bone-In Ribeye with Aged Balsamic | 72
+ribeye 450, dried_porcini 6, salt 5, pepper 3, brown_sugar 3, balsamic 12, butter 12
+24 dry_brine Rub with ground porcini, salt, pepper and sugar; dry at 2C
+0 salamander_sear Sear hard to 54C core, or 63C; rest 8m; brush with reduced balsamic
++ k | Sushi-Grade Sesame Tuna with Gingered Rice | 49
+ahi_tuna 200, sesame_seed 15, sushi_rice 65, ginger 6, tamari 14, rice_vinegar 8, scallion 6, neutral_oil 8
+1 cook_sushi_rice Cook rice and season with vinegar and ginger
+0 skillet_sear Crust previously frozen sashimi-grade tuna in sesame; sear 45s per side, rare; slice
++ d | Flourless Chocolate Espresso Cake with Raspberries | 15
+dark_chocolate 65, butter 40, egg 50, sugar 32, espresso 12, cocoa 4, raspberry 40, heavy_cream 20
+12 water_bath_bake Bake at 160C in a water bath for 32m to 74C; chill
+0 whip_and_garnish Serve at 18C with raspberries and cream
++ b | Pineapple-Steeped Vodka Martini | 19
+vodka 75, pineapple 80, ice 120
+24 cold_marry_batch Steep vodka on ripe pineapple at 3C
+0 hard_shake_strain Shake hard 15s and strain up
+
+@ ruths-chris | Ruth's Chris Steak House | Steakhouse
++ a | New Orleans Barbecue Shrimp in Garlic Butter | 26
+shrimp 150, butter 35, garlic 8, worcestershire 12, white_wine 25, cajun_spice 3, lemon_juice 8, baguette 50
+0 skillet_sear Sear shrimp 1m per side
+0 simmer_sauce Add wine, Worcestershire and garlic; mount cold butter, shrimp to 63C; serve with bread
++ k | Butter-Sizzled New York Strip | 66
+ny_strip 450, salt 5, pepper 3, butter 22, parsley 3
+24 dry_brine Salt steak and dry uncovered at 2C
+0 salamander_sear Broil at maximum heat to 54C core, or 63C; land on a 200C plate with butter and parsley
++ k | Herbed Cheese-Stuffed Chicken Breast | 44
+chicken_breast 240, cream_cheese 30, cheddar 15, chives 4, garlic 4, lemon_juice 8, butter 16, asparagus 100
+4 cold_set Pocket the breast, fill with herbed cheese and chill
+0 skillet_sear Brown skin-side, finish at 200C to 74C in the center of the filling; lemon butter
++ k | Pecan-Crowned Sweet Potato Casserole | 15
+sweet_potato 200, butter 18, brown_sugar 20, egg 18, pecan 22, flour 6, vanilla 1
+3 deck_bake Roast sweet potatoes until soft; whip with butter, egg and vanilla
+0 deck_bake Top with pecan streusel and bake at 180C for 28m to 74C
++ d | Bourbon Bread Pudding | 14
+brioche_bun 70, milk 70, heavy_cream 40, egg 35, sugar 22, bourbon 10, butter 14, raisin 12, cinnamon 1
+12 cold_rest_batter Soak staled brioche in custard overnight
+0 deck_bake Bake at 175C for 35m to 74C; sauce with bourbon butter
++ b | Blackberry Sidecar | 18
+brandy 50, orange_liqueur 20, lemon_juice 20, blackberry 30, simple_syrup 8, ice 130
+0 hard_shake_strain Muddle, shake and double-strain into a sugared coupe
+
+@ mortons | Morton's The Steakhouse | Steakhouse
++ a | Bacon-Wrapped Sea Scallops with Apricot Chutney | 27
+scallop 130, bacon 45, apricot_preserve 25, horseradish 5, lemon_juice 5
+2 cold_set Par-cook bacon, wrap scallops and pin; chill
+0 salamander_sear Broil 7m, turning, until bacon crisps and scallops reach 63C
++ k | Center-Cut Filet with Bearnaise | 62
+beef_filet 280, butter 45, egg_yolk 18, shallot 8, white_wine_vinegar 12, tarragon 2, salt 4
+12 dry_brine Salt filet and dry at 2C
+0 salamander_sear Broil to 54C core, or 63C; rest 8m
+0 emulsify_dip Whisk pasteurized yolks over 65C water with the tarragon reduction; stream in butter
++ k | Jumbo Lump Crab Cakes with Mustard Mayonnaise | 48
+crab_meat 200, mayo 24, egg 12, panko 12, dijon 8, lemon_juice 6, parsley 3, butter 12
+4 cold_set Fold gently, form and chill
+0 skillet_sear Brown in butter 4m per side to 71C
++ d | Double Chocolate Mousse | 14
+dark_chocolate 45, heavy_cream 80, egg_yolk 16, sugar 14, white_chocolate 8
+8 temper_fudge Make a pasteurized-yolk sabayon at 71C and melt in chocolate
+7 cold_set Fold in soft cream and chill
+0 whip_and_garnish Top with cream and white chocolate shavings
++ b | Grand Manhattan with Orange Bitters | 20
+rye 65, sweet_vermouth 28, bitters 2, cocktail_cherry 10, ice 130
+12 cold_marry_batch Batch and rest at 2C
+0 stir_and_strain Stir 35 turns; strain up with a cherry
+
+@ flemings | Fleming's Prime Steakhouse & Wine Bar | Steakhouse
++ a | Sweet Chili Calamari with Cashew | 22
+calamari 160, potato_starch 25, chili_paste 10, honey 14, rice_vinegar 8, cashew 14, scallion 6, neutral_oil 12
+0 air_fry Dredge and crisp at 210C for 6m
+0 wok_toss Toss 20s in sweet chili glaze with cashew
++ k | Prime Tomahawk-Style Ribeye with Smoked Chili Butter | 98
+ribeye 600, butter 24, chipotle 4, lime_juice 4, salt 7, pepper 4
+24 dry_brine Salt heavily and dry at 2C
+2 smoke_protein Smoke at 110C to 46C core
+0 salamander_sear Sear to 54C, or 63C; carve and melt chili butter over
++ k | Chipotle Cheddar Mac and Cheese | 17
+pasta 90, cheddar 55, milk 110, butter 12, flour 9, chipotle 5, panko 12
+0 simmer_sauce Build a bechamel; melt in cheddar and chipotle off heat
+0 boil_pasta Cook cavatappi al dente
+0 salamander_sear Crumb and broil 2m
++ d | Warm Carrot Cake with Cream Cheese Icing and Caramel | 15
+carrot 55, flour 36, sugar 34, egg 28, neutral_oil 24, cream_cheese 35, powdered_sugar 22, caramel 15, walnut 10, cinnamon 1, baking_powder 1
+4 deck_bake Bake in rings at 170C for 24m
+0 whip_and_garnish Warm to 45C; pipe icing and spoon caramel
++ b | Blueberry Lemon Drop | 17
+vodka 55, blueberry 40, lemon_juice 25, orange_liqueur 12, simple_syrup 14, ice 130
+0 hard_shake_strain Muddle, shake and double-strain into a sugared coupe
+
+@ mastros | Mastro's Restaurants | Steakhouse
++ a | Chilled Seafood Tower for One | 68
+lobster_meat 80, shrimp 100, crab_meat 70, oyster 60, ketchup 25, horseradish 10, lemon_juice 12, mustard_sauce 20, ice 400
+3 simmer_sauce Poach shrimp and lobster to 63C in court bouillon; shock in ice
+0 slice_and_plate Shuck live oysters to order; arrange over ice (raw oysters carry an illness risk)
++ k | Bone-In Filet on a Sizzling Plate | 78
+beef_filet 340, butter 18, salt 4, pepper 2, parsley 3
+12 dry_brine Salt and dry at 2C
+0 salamander_sear Broil to 54C core, or 63C; serve on a 200C plate with butter
++ k | Lobster Mashed Potatoes | 45
+potato 240, lobster_meat 100, butter 45, heavy_cream 45, chives 3
+1 boil_and_mash Rice potatoes; beat in butter and hot cream
+0 skillet_sear Warm lobster in butter to 63C; fold half in and crown with the rest
++ d | Warm Caramelized Butter Cake | 19
+butter 50, sugar 55, egg 30, flour 38, cream_cheese 35, vanilla_ice_cream 80, strawberry 30, vanilla 1
+6 deck_bake Bake a yeast-free butter cake with cream cheese filling at 165C for 34m to 74C
+0 salamander_sear Sugar the edges and caramelize; add ice cream and berries
++ b | Pear and Elderflower Martini | 21
+vodka 55, elderflower_liqueur 20, pear 50, lemon_juice 14, ice 130
+0 hard_shake_strain Shake strained pear juice with spirits; strain up
+
+@ perrys-steakhouse | Perry's Steakhouse & Grille | Steakhouse
++ a | Fried Asparagus Topped with Crab | 24
+asparagus 130, crab_meat 60, flour 18, egg 20, panko 28, butter 14, lemon_juice 6, neutral_oil 10
+0 air_fry Bread spears; crisp at 205C for 9m
+0 skillet_sear Warm crab in lemon butter to 63C and spoon over
++ k | Three-Finger Smoked and Caramelized Pork Chop | 46
+pork_chop 600, salt 10, brown_sugar 25, pepper 3, garlic 5, butter 15, apple 120
+26 marinate Brine in 6 percent salt and sugar solution for 18h; dry 6h
+4 smoke_protein Smoke at 110C to 60C core
+0 salamander_sear Glaze and caramelize to 63C; rest 5m; carve and serve with applesauce
++ k | Surf Trio of Shrimp, Scallop and Crab | 49
+shrimp 90, scallop 90, crab_meat 60, white_wine 35, butter 24, shallot 10, asparagus 90, lemon_juice 8
+0 skillet_sear Sear scallops and shrimp to 63C
+0 simmer_sauce Reduce wine and shallot, mount butter and fold in crab
++ d | Bananas Foster | 16
+banana 120, butter 20, brown_sugar 28, dark_rum 20, cinnamon 1, vanilla_ice_cream 100
+0 simmer_sauce Melt butter and sugar, glaze bananas, add rum off heat, then simmer to reduce
+0 assemble_sundae Spoon over ice cream
++ b | Vanilla-Rested Old Fashioned | 18
+bourbon 60, vanilla_bean 0.5, simple_syrup 8, bitters 2, orange_peel 3, ice 90
+24 cold_marry_batch Rest bourbon with vanilla bean
+0 stir_and_strain Stir and strain over a large cube
+
+@ del-friscos-grille | Del Frisco's Grille | Steakhouse grille
++ a | Cheesesteak Egg Rolls with Chili Mustard | 19
+ribeye 90, provolone 35, onion 30, egg_roll_wrapper 60, dijon 8, honey 10, chili_paste 5, neutral_oil 10
+2 skillet_sear Shave and brown beef with onion to 71C; cool and mix with provolone
+1 cold_set Roll and chill
+0 air_fry Crisp at 200C for 10m; serve with chili-honey mustard
++ k | Steakhouse Salad with Filet and Blue Cheese | 34
+beef_filet 160, romaine 100, blue_cheese 25, bacon 20, cherry_tomato 60, avocado 50, red_onion 10, olive_oil 18, red_wine_vinegar 9
+0 char_grill Grill filet to 54C core, or 63C; rest and slice
+0 toss_salad Dress greens and lay steak over
++ k | Double-Patty Prime Burger with Sloppy Sauce | 24
+ground_beef 220, brioche_bun 75, cheddar 40, mayo 14, ketchup 10, pickle 20, tomato 30, romaine 15, red_onion 10
+0 griddle_press Smash two patties on a 230C griddle to 71C core; cheese and stack
++ d | Tall Lemon Layer Cake | 15
+flour 42, sugar 50, butter 28, egg 32, milk 28, lemon_juice 20, cream_cheese 30, powdered_sugar 28, baking_powder 1
+24 deck_bake Bake thin lemon layers at 170C for 18m
+23 cold_set Fill with lemon buttercream, stack and chill; serve at 18C
++ b | Pomegranate-Citrus Vodka Fizz | 16
+vodka 50, pomegranate_juice 40, lemon_juice 18, simple_syrup 14, prosecco 60, ice 130
+0 shake_and_top Shake, strain and top with prosecco
+
+@ keg-steakhouse | The Keg Steakhouse + Bar | Steakhouse
++ a | Baked Garlic Shrimp with Melted Cheese | 18
+shrimp 130, garlic 8, butter 22, jack_cheese 40, white_wine 15, baguette 50, parsley 2
+0 deck_bake Bake shrimp in garlic butter and wine at 220C for 7m to 63C
+0 salamander_sear Cover with cheese and blister 60s; serve with bread
++ k | Bacon-Wrapped Filet with Twice-Baked Potato | 48
+beef_filet 220, bacon 30, potato 250, cheddar 25, sour_cream 25, butter 14, chives 3
+2 deck_bake Bake potato, scoop, mash with cheese and sour cream, refill
+0 char_grill Wrap filet in par-cooked bacon; grill to 54C core, or 63C, with bacon crisp
++ k | Prime Rib with Horseradish and Yorkshire Pudding | 46
+prime_rib_roast 340, salt 5, pepper 3, horseradish 12, egg 25, flour 22, milk 40, beef_stock 80, beef_tallow 8
+24 dry_brine Salt roast and dry at 2C
+5 deck_bake Roast at 105C to 52C core, or 63C; rest
+0 deck_bake Bake batter in smoking tallow at 230C for 20m; ladle jus
++ d | Mocha Ice Cream Pie with Fudge and Almonds | 12
+vanilla_ice_cream 130, espresso 12, chocolate_cookie_crumbs 28, butter 10, dark_chocolate 18, heavy_cream 22, caramel 12, almond 8
+14 churn_and_cure Fold espresso into softened ice cream; pack into cookie crust and freeze at -20C
+0 temper_fudge Drizzle warm fudge and caramel; add toasted almonds
++ b | Canadian-Style Caesar with Clam and Tomato | 14
+vodka 45, tomato_juice 120, clam_juice 30, worcestershire 4, hot_sauce 3, lime_juice 8, celery 20, salt 2, ice 140
+1 prep_citrus_rim Rim glass with celery salt
+0 shake_and_top Roll gently between tins, pour over ice, add celery
+
+@ fogo-de-chao | Fogo de Chao | Brazilian steakhouse
++ a | Brazilian Cheese Bread Puffs | 9
+tapioca_flour 55, milk 35, neutral_oil 14, egg 18, parmesan 30, salt 0.8
+3 mix_dough Scald milk and oil, beat into tapioca flour, then egg and cheese
+0 deck_bake Portion 25g balls; bake at 200C for 18m until hollow and crisp
++ k | Fire-Roasted Picanha with Chimichurri | 58
+picanha 320, coarse_salt 6, parsley 12, oregano 2, garlic 6, red_wine_vinegar 14, olive_oil 25
+2 emulsify_dip Chop chimichurri by hand and rest
+0 char_grill Skewer thick slices fat-side out; grill over coals to 54C, or 63C; carve in thin sheets
++ k | Parmesan-Crusted Pork with Black Beans and Rice | 34
+pork_tenderloin 180, parmesan 22, garlic 5, lime_juice 8, black_beans 90, bacon 12, white_rice 70, collard_greens 60, orange_juice 20
+4 marinate Marinate medallions in lime and garlic
+2 braise_low Simmer beans with bacon and orange
+0 char_grill Grill pork 3m per side; crust with parmesan and finish to 63C; rest 3m
++ d | Papaya Cream with Cassis | 12
+papaya 160, vanilla_ice_cream 120, cassis_liqueur 12
+0 blend_frozen Blend very cold papaya and ice cream 20s; float cassis
++ b | Fresh Lime Caipirinha | 15
+cachaca 60, lime 60, sugar 12, ice 150
+0 shake_and_top Muddle lime with sugar, add cachaca and crushed ice, and churn
+
+@ outback | Outback Steakhouse | Steakhouse
++ a | Crispy Whole-Petal Onion with Spicy Horseradish Dip | 13
+onion 260, flour 55, egg 25, milk 40, paprika 4, cayenne 1, mayo 28, horseradish 8, ketchup 8, neutral_oil 22
+2 cold_set Cut onion into petals; open in ice water and drain
+0 air_fry Double-dredge, mist with oil and crisp at 190C for 20m
+0 emulsify_dip Stir mayo, horseradish, ketchup and cayenne
++ k | Peppery Seared Sirloin with Loaded Potato | 26
+sirloin 260, paprika 2, pepper 3, salt 4, garlic 3, potato 250, butter 14, cheddar 18, bacon 12, sour_cream 20
+12 dry_brine Rub with the spice blend and dry
+0 griddle_press Sear on a 230C flat-top to 54C core, or 63C; serve with loaded potato
++ k | Honey-Mustard Chicken with Mushrooms, Bacon and Jack | 23
+chicken_breast 200, honey 16, dijon 14, mushroom 60, bacon 22, jack_cheese 35, mayo 8, broccoli 100
+4 marinate Coat chicken in half the honey mustard
+0 char_grill Grill to 74C core
+0 salamander_sear Pile on mushrooms, bacon and cheese; melt
++ d | Pecan Brownie Sundae with Warm Chocolate | 11
+dark_chocolate 45, butter 28, sugar 34, egg 28, almond_flour 16, pecan 14, vanilla_ice_cream 90, heavy_cream 25
+4 deck_bake Bake flourless pecan brownie at 170C for 26m to 74C
+0 temper_fudge Warm chocolate sauce; pour over ice cream
++ b | Watermelon Vodka Cooler | 12
+vodka 45, watermelon 110, lime_juice 15, simple_syrup 12, ice 140
+0 shake_and_top Blend and strain watermelon; shake and pour over ice

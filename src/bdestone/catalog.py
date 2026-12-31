@@ -1,3 +1,5 @@
+from .menus import MENU_RECIPES, MENUS as _FILE_MENUS
+
 GEAR_MANIFEST = [
     "commercial-convection-deck-oven",
     "immersion-circulator-sous-vide",
@@ -613,3 +615,45 @@ SEASONALS_AND_SUSHI = [
 ]
 
 RECIPES.extend(SEASONALS_AND_SUSHI)
+
+GEAR_MANIFEST.extend([
+    "carbon-steel-induction-wok",
+    "induction-saucepot-set",
+    "bamboo-steamer-stack",
+    "cast-iron-griddle-press",
+])
+
+# Knockoff menus from other restaurant groups live in menus/*.menu
+for _r in RECIPES:
+    _r["menu"] = "hillstone"
+MENUS = {
+    "hillstone": {"slug": "hillstone", "inspired_by": "Hillstone Restaurant Group", "cuisine": "American"},
+    **_FILE_MENUS,
+}
+RECIPES.extend(MENU_RECIPES)
+RECIPES_BY_SLUG = {r["slug"]: r for r in RECIPES}
+
+for _bucket, _name in (
+    (BEVERAGES, "bar"), (APPETIZERS, "appetizer"), (DESSERTS, "dessert"), (SEASONALS_AND_SUSHI, "seasonal"),
+):
+    _bucket.extend(r for r in MENU_RECIPES if r["category"] == _name)
+
+
+def dishes_for(menu: str) -> list[dict]:
+    if menu not in MENUS:
+        raise ValueError(f"Unknown menu: {menu}. Run `bdestone menus` for the list.")
+    return [r for r in RECIPES if r["menu"] == menu]
+
+
+def dinner_specs(menu: str) -> list[tuple[str, str]]:
+    """Pick a full dinner (cocktail, starter, two mains, dessert) from one menu."""
+    def pick(bucket: list[dict]) -> list[str]:
+        return [r["slug"] for r in bucket if r["menu"] == menu]
+
+    dishes = dishes_for(menu)
+    starters_bar_sweets = {r["slug"] for b in (BEVERAGES, APPETIZERS, DESSERTS) for r in b}
+    mains = [r["slug"] for r in dishes if r["slug"] not in starters_bar_sweets]
+    return [
+        ("cocktail", pick(BEVERAGES)[0]), ("appetizer", pick(APPETIZERS)[0]),
+        ("entree", mains[0]), ("second_entree", mains[1]), ("dessert", pick(DESSERTS)[0]),
+    ]

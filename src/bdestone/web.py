@@ -1,7 +1,9 @@
 import json, threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Callable
+from urllib.parse import parse_qsl
 from .cart import build_grocery_cart
+from .catalog import MENUS, RECIPES_BY_SLUG, dinner_specs
 from .nutrition import calculate_nutrition
 from .stream import stream_dinner_batch, stream_recipe
 
@@ -15,7 +17,7 @@ HTML_PAGE = """<!doctype html>
   header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;border-bottom:1px solid #30363d;padding-bottom:14px;margin-bottom:20px}
   h1{margin:0;font-size:1.45rem;color:#58a6ff}
   .controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-  select,button{background:#161b22;color:#e6edf3;border:1px solid #30363d;border-radius:6px;padding:8px 12px;font-size:.9rem;cursor:pointer}
+  select,button,input{background:#161b22;color:#e6edf3;border:1px solid #30363d;border-radius:6px;padding:8px 12px;font-size:.9rem;cursor:pointer}
   button.primary{background:#238636;border-color:#2ea043;font-weight:600}
   button.stream{background:#1f6feb;border-color:#388bfd;font-weight:600}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
@@ -31,6 +33,8 @@ HTML_PAGE = """<!doctype html>
 <header>
   <div><h1>BDEStoneRestaurants v1.0.0</h1><div class="meta">Hillstone-Killer Home Kitchen, Bar &amp; SophiesBakeries + GrabABot Console</div></div>
   <div class="controls">
+    <label>Menu: <select id="restaurant"><option value="">All menus</option></select></label>
+    <input id="search" type="search" placeholder="Search dishes" aria-label="Search dishes">
     <label>Diet: <select id="diet"><option value="standard">Standard</option><option value="high_protein">High-Protein</option><option value="gluten_free">Gluten-Free</option><option value="dairy_free">Dairy-Free</option></select></label>
     <label>Store: <select id="retailer"><option value="erewhon">Erewhon</option><option value="whole_foods">Whole Foods</option><option value="instacart">Instacart</option></select></label>
     <button class="primary" onclick="streamDinner()">Stream 5-Course Dinner</button>
@@ -45,12 +49,28 @@ async function loadMenu() {
   const diet = document.getElementById('diet').value;
   const res = await fetch('/api/recipes?diet=' + encodeURIComponent(diet));
   catalog = await res.json();
+  renderMenu();
+}
+async function loadRestaurants() {
+  const menus = await (await fetch('/api/menus')).json();
+  const sel = document.getElementById('restaurant');
+  for (const m of menus) sel.add(new Option(m.inspired_by, m.slug));
+}
+function esc(s) {
+  const d = document.createElement('div');
+  d.textContent = s;
+  return d.innerHTML;
+}
+function renderMenu() {
+  const menu = document.getElementById('restaurant').value;
+  const q = document.getElementById('search').value.trim().toLowerCase();
   const root = document.getElementById('menu');
-  root.innerHTML = catalog.map(r => `
+  const shown = catalog.filter(r => (!menu || r.menu === menu) && (!q || (r.dish + ' ' + r.concept).toLowerCase().includes(q)));
+  root.innerHTML = !shown.length ? '<p>No dishes match. Clear the search or pick another menu.</p>' : shown.map(r => `
     <div class="card">
       <div>
-        <span class="badge">${r.category} &middot; ${r.concept}</span>
-        <h3>${r.dish}</h3>
+        <span class="badge">${esc(r.category)} &middot; ${esc(r.concept)}</span>
+        <h3>${esc(r.dish)}</h3>
         <div class="price">Menu $${r.menu_price_usd.toFixed(2)} &rarr; Home $${r.home_cost_usd.toFixed(2)} (Save $${(r.menu_price_usd - r.home_cost_usd).toFixed(2)})</div>
         <div class="meta">${r.nutrition.calories_kcal} kcal &middot; ${r.nutrition.protein_g}g P / ${r.nutrition.fat_g}g F / ${r.nutrition.carbs_g}g C &middot; Lead: ${r.lead_time_hours}h</div>
       </div>
@@ -71,14 +91,14 @@ async function streamSingle(slug) {
 async function streamDinner() {
   const diet = document.getElementById('diet').value;
   document.getElementById('status').textContent = 'Dispatching 5-course dinner batch (' + diet + ')...';
-  const res = await fetch('/api/dinner', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({diet})});
+  const res = await fetch('/api/dinner', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({diet, menu: document.getElementById('restaurant').value})});
   const data = await res.json();
   document.getElementById('status').textContent = data.message;
 }
 async function exportCart() {
   const diet = document.getElementById('diet').value;
   const retailer = document.getElementById('retailer').value;
-  const res = await fetch('/api/cart?retailer=' + encodeURIComponent(retailer) + '&diet=' + encodeURIComponent(diet));
+  const res = await fetch('/api/cart?retailer=' + encodeURIComponent(retailer) + '&menu=' + encodeURIComponent(document.getElementById('restaurant').value) + '&diet=' + encodeURIComponent(diet));
   const data = await res.json();
   document.getElementById('status').textContent = `${data.retailer_name}: ${data.total_packages} packages | Est. $${data.estimated_cart_total_usd.toFixed(2)} (${data.items.length} unique SKUs)`;
 }
@@ -87,6 +107,9 @@ function inspectRecipe(slug) {
   document.getElementById('status').textContent = `${r.dish} | Allergens: ${r.nutrition.allergens.join(', ') || 'none'} | Ingredients: ${JSON.stringify(r.ingredients_g)}`;
 }
 document.getElementById('diet').addEventListener('change', loadMenu);
+document.getElementById('restaurant').addEventListener('change', renderMenu);
+document.getElementById('search').addEventListener('input', renderMenu);
+loadRestaurants();
 loadMenu();
 </script>
 </body>
@@ -117,7 +140,7 @@ def serve_storefront(
 
         def do_GET(self) -> None:
             path, _, query = self.path.partition("?")
-            params = dict(p.split("=", 1) for p in query.split("&") if "=" in p)
+            params = dict(parse_qsl(query))
             diet = params.get("diet", "standard")
             if path == "/":
                 raw = HTML_PAGE.encode("utf-8")
@@ -126,6 +149,8 @@ def serve_storefront(
                 self.send_header("Content-Length", str(len(raw)))
                 self.end_headers()
                 self.wfile.write(raw)
+            elif path == "/api/menus":
+                self._send_json(list(MENUS.values()))
             elif path == "/api/recipes":
                 conn = conn_factory()
                 rows = conn.execute(
@@ -136,17 +161,20 @@ def serve_storefront(
                 for slug, cat, concept, dish, m, h, lt, ing_json in rows:
                     ing = json.loads(ing_json)
                     out.append({
-                        "slug": slug, "category": cat, "concept": concept, "dish": dish,
+                        "slug": slug, "menu": RECIPES_BY_SLUG.get(slug, {}).get("menu", "custom"), "category": cat, "concept": concept, "dish": dish,
                         "menu_price_usd": m, "home_cost_usd": h, "lead_time_hours": lt,
                         "ingredients_g": ing, "nutrition": calculate_nutrition(ing, diet),
                     })
                 self._send_json(out)
             elif path == "/api/cart":
                 retailer = params.get("retailer", "erewhon")
+                menu = params.get("menu", "")
                 conn = conn_factory()
                 totals: dict[str, float] = {}
                 dishes: list[str] = []
-                for dish, ing_json in conn.execute("SELECT dish, ingredients_json FROM recipes"):
+                for dish, ing_json, slug in conn.execute("SELECT dish, ingredients_json, slug FROM recipes"):
+                    if menu and RECIPES_BY_SLUG.get(slug, {}).get("menu") != menu:
+                        continue
                     dishes.append(dish)
                     for k, v in json.loads(ing_json).items():
                         totals[k] = totals.get(k, 0.0) + v
@@ -171,7 +199,8 @@ def serve_storefront(
                 ).start()
                 self._send_json({"ok": True, "message": f"Streaming {payload['dish']} ({diet}) to GrabABot @ {speed}x"})
             elif self.path == "/api/dinner":
-                specs = [
+                menu = body.get("menu", "")
+                specs = dinner_specs(menu) if menu in MENUS else [
                     ("cocktail", "honor-bar-frozen-screwdriver"),
                     ("appetizer", "hillstone-wood-grilled-globe-artichoke"),
                     ("overnight_bread", "sophies-bakery-overnight-brioche-cinnamon-roll"),

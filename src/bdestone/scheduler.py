@@ -18,9 +18,30 @@ APPLIANCE_LOADS: dict[str, tuple[int, int, str, int, bool]] = {
     "pacojet-or-batch-ice-cream-freezer": (1200, 120, "L1", 3, True),
     "digital-chocolate-tempering-melter": (500, 120, "L2", 3, True),
     "binchotan-konro-hibachi-grill": (900, 120, "L1", 1, False),
+    "carbon-steel-induction-wok": (3500, 240, "L1+L2", 1, False),
+    "induction-saucepot-set": (1800, 240, "L1+L2", 2, False),
+    "bamboo-steamer-stack": (1800, 240, "L1+L2", 2, False),
+    "cast-iron-griddle-press": (3200, 240, "L1+L2", 1, False),
+}
+
+# Exact matches, checked before the keyword rules below
+ACTION_GEAR: dict[str, list[str]] = {
+    "wok_toss": ["carbon-steel-induction-wok"],
+    "boil_pasta": ["induction-saucepot-set"],
+    "boil_and_mash": ["induction-saucepot-set"],
+    "simmer_sauce": ["induction-saucepot-set"],
+    "steam_basket": ["bamboo-steamer-stack"],
+    "griddle_press": ["cast-iron-griddle-press"],
+    "char_grill": ["binchotan-konro-hibachi-grill"],
+    "braise_low": ["commercial-convection-deck-oven"],
+    "water_bath_bake": ["commercial-convection-deck-oven"],
+    "fold_dumplings": [],
+    "toss_salad": [],
 }
 
 def _active_gear_for_action(action: str, recipe_gear: list[str]) -> list[str]:
+    if action in ACTION_GEAR:
+        return ACTION_GEAR[action]
     if any(k in action for k in ("cold", "chill", "dry_brine", "marinate", "hydrate")):
         return ["chamber-vacuum-sealer"] if "marinate" in action else []
     if "sous_vide" in action or "steam_artichoke" in action:

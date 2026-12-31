@@ -1,4 +1,5 @@
 from typing import Any
+from .catalog import BEVERAGES, RECIPES_BY_SLUG
 
 PAIRING_MATRIX: dict[str, dict[str, Any]] = {
     "houstons-french-dip": {
@@ -191,8 +192,43 @@ DEFAULT_PAIRING: dict[str, Any] = {
     "cocktail_slug": "hillstone-espresso-martini",
 }
 
+# Pairings for the menu-file dishes, chosen by style (see menus/__init__.py).
+# wine, serving C, restaurant glass USD, home pour USD, note | whiskey, style, restaurant, home, note
+_STYLES: dict[str, tuple[tuple[str, int, float, float, str], tuple[str, str, float, float, str]]] = {
+    "red_meat": (("Napa or Paso Robles Cabernet Sauvignon", 17, 22.0, 7.0, "Firm tannin against fat, salt and char."),
+                 ("Small-batch Kentucky bourbon", "Neat", 18.0, 4.5, "Caramel and oak echo the crust.")),
+    "poultry": (("Lightly oaked Chardonnay", 11, 16.0, 4.5, "Enough body for pan sauces, enough acid for butter."),
+                ("Wheated bourbon", "Large rock", 16.0, 4.0, "Soft and slightly sweet; stays behind the dish.")),
+    "pork": (("Dry Riesling or Oregon Pinot Noir", 13, 17.0, 5.0, "Fruit and acid cut glaze and smoke."),
+             ("High-rye bourbon", "Neat", 17.0, 4.5, "Spice lifts a sweet glaze.")),
+    "seafood": (("Sancerre or Chablis", 9, 18.0, 5.5, "Mineral, high-acid and unoaked."),
+                ("Japanese blended whisky", "Highball", 18.0, 5.0, "Light enough not to flatten fish.")),
+    "spicy": (("Off-dry Riesling", 8, 15.0, 4.0, "Low alcohol and a little sugar calm chili heat."),
+              ("Irish single pot still", "Highball", 16.0, 4.5, "Creamy texture, gentle spice.")),
+    "tomato": (("Chianti Classico", 16, 16.0, 4.5, "Sangiovese acidity matches tomato."),
+               ("Rye whiskey", "Large rock", 16.0, 4.0, "Dry spice against sweet tomato.")),
+    "vegetable": (("Dry rose or Gruner Veltliner", 9, 15.0, 4.0, "Herbal and crisp with greens and cheese."),
+                  ("Lowland single malt", "Neat", 17.0, 5.0, "Grassy and light.")),
+    "dessert": (("Late-harvest Riesling or tawny port", 10, 15.0, 4.0, "Must be sweeter than the plate."),
+                ("Sherry-cask single malt", "Neat", 19.0, 6.0, "Dried fruit and nut with chocolate, caramel and custard.")),
+    "bar": (("Brut sparkling wine", 7, 15.0, 4.0, "A drier second round."),
+            ("Bourbon", "Neat", 15.0, 4.0, "If the table is moving on to whiskey.")),
+}
+
+def _style_pairing(slug: str) -> dict[str, Any] | None:
+    recipe = RECIPES_BY_SLUG.get(slug)
+    if recipe is None or "pairing_style" not in recipe:
+        return None
+    wine, whiskey = _STYLES[recipe["pairing_style"]]
+    cocktail = next(b["slug"] for b in BEVERAGES if b["menu"] == recipe["menu"])
+    return {
+        "wine": dict(zip(("bottle", "serving_temp_c", "steakhouse_glass_usd", "home_pour_usd", "notes"), wine)),
+        "whiskey": dict(zip(("pour", "serving_style", "steakhouse_pour_usd", "home_pour_usd", "notes"), whiskey)),
+        "cocktail_slug": cocktail,
+    }
+
 def recommend_pairing(slug: str, dish: str, category: str) -> dict[str, Any]:
-    spec = PAIRING_MATRIX.get(slug, DEFAULT_PAIRING)
+    spec = PAIRING_MATRIX.get(slug) or _style_pairing(slug) or DEFAULT_PAIRING
     wine = spec["wine"]
     whiskey = spec["whiskey"]
     total_menu = wine["steakhouse_glass_usd"] + whiskey["steakhouse_pour_usd"]

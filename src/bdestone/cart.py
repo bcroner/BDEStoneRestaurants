@@ -1,5 +1,6 @@
 import math
 from typing import Any
+from .ingredients import AISLES, DAIRY_FREE_SUBS, GLUTEN_FREE_SUBS, label, lookup
 
 RETAILER_CONFIG = {
     "erewhon": {"store_name": "Erewhon Market", "tier": "Organic / Pasture-Raised / Biodynamic", "price_multiplier": 1.35},
@@ -29,21 +30,27 @@ def build_grocery_cart(
     cfg = RETAILER_CONFIG[retailer]
     line_items = []
     for raw_key, grams in sorted(aggregated_grams.items()):
-        if raw_key in ("filtered_ice_cubes_g", "kold_draft_ice_g", "filtered_water_g"):
+        if raw_key in ("filtered_ice_cubes_g", "kold_draft_ice_g", "filtered_water_g", "ice_g", "water_g"):
             continue
         clean_name = raw_key.removesuffix("_g").replace("_", " ").title()
-        if diet == "gluten_free" and "Flour" in clean_name:
+        known = lookup(raw_key)
+        if known is not None:
+            name = raw_key.removesuffix("_g")
+            subs = {"gluten_free": GLUTEN_FREE_SUBS, "dairy_free": DAIRY_FREE_SUBS}.get(diet, {})
+            clean_name = subs.get(name, label(name)).title()
+        elif diet == "gluten_free" and "Flour" in clean_name:
             clean_name += " (Certified Gluten-Free 1:1 Blend)"
         elif diet == "dairy_free" and any(d in raw_key for d in ("butter", "cream", "milk", "cheese")):
             clean_name += " (Plant-Based / Dairy-Free Alternative)"
 
         pack_size_g = 454.0 if grams > 120 else 227.0
         packs = max(1, math.ceil(grams / pack_size_g))
-        est_usd = round(packs * 4.50 * cfg["price_multiplier"], 2)
+        pack_usd = known.usd_per_kg * pack_size_g / 1000 if known else 4.50
+        est_usd = round(packs * pack_usd * cfg["price_multiplier"], 2)
 
         line_items.append({
             "sku_query": clean_name,
-            "aisle": _aisle_for_key(raw_key),
+            "aisle": AISLES[known.aisle] if known else _aisle_for_key(raw_key),
             "required_grams": round(grams, 1),
             "package_size_g": int(pack_size_g),
             "quantity_packages": packs,

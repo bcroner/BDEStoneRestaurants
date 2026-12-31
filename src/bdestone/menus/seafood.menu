@@ -1,0 +1,171 @@
+@ bonefish-grill | Bonefish Grill | Seafood
++ a | Crispy Shrimp in Creamy Sweet Chili Sauce | 16
+shrimp 170, potato_starch 30, buttermilk 30, mayo 28, chili_paste 10, honey 8, scallion 6, romaine 20, neutral_oil 10
+1 marinate Soak peeled shrimp in buttermilk
+0 air_fry Dust with starch and crisp at 205C for 7m to 63C
+0 emulsify_dip Mix mayo, chili and honey; toss just before serving
++ k | Wood-Grilled Sea Bass with Mango Salsa | 36
+sea_bass 190, mango 70, red_onion 10, jalapeno 5, lime_juice 10, cilantro 4, olive_oil 10, jasmine_rice 65, green_beans 90
+1 cold_set Mix salsa and chill
+0 char_grill Oil and grill fish 4m per side to 63C; serve with rice and beans
++ k | Pecan-Parmesan Rainbow Trout with Artichoke | 28
+trout 190, pecan 24, parmesan 12, panko 10, artichoke_heart 45, basil 4, lemon_juice 10, butter 18, broccolini 90
+0 skillet_sear Crust and sear trout to 63C
+0 simmer_sauce Warm artichokes in lemon butter with basil
++ d | Macadamia Brownie with Raspberry and Vanilla | 11
+dark_chocolate 48, butter 34, sugar 34, egg 34, macadamia 20, raspberry 30, vanilla_ice_cream 70, cocoa 5
+4 deck_bake Bake flourless macadamia brownie at 170C for 25m to 74C
+0 slice_and_plate Serve warm with raspberry sauce and ice cream
++ b | Cold-Smoked Espresso Martini | 14
+vodka 45, coffee_liqueur 22, espresso 40, simple_syrup 8, ice 140
+0 dial_espresso Pull a fresh double shot
+0 hard_shake_strain Shake hard 12s; double-strain up
+
+@ legal-sea-foods | Legal Sea Foods | Seafood
++ a | New England Clam Chowder | 13
+clams 90, potato 80, onion 35, celery 15, heavy_cream 70, milk 60, bacon 12, butter 8, flour 7, clam_juice 90, oyster_cracker 12
+2 simmer_sauce Render bacon, sweat vegetables, add flour and clam juice; simmer potatoes until tender
+0 simmer_sauce Add clams and cream; heat to 74C without boiling
++ k | Baked Cod with Buttery Cracker Crumb | 32
+cod 200, cracker_crumbs 28, butter 24, lemon_juice 8, white_wine 20, tomato 60, green_beans 90
+0 deck_bake Moisten with wine, crown with crumb and bake at 205C for 12m to 63C
++ k | Overstuffed Lobster Roll with Fries | 42
+lobster_meat 150, brioche_bun 65, butter 14, mayo 16, lemon_juice 5, chives 3, celery 12, potato 200, neutral_oil 10
+2 steam_basket Steam lobster to 63C; chill and chop large
+0 griddle_press Toast the split roll in butter
+0 air_fry Crisp hand-cut fries at 200C for 20m
++ d | Boston Cream Pie | 12
+flour 28, sugar 30, egg 30, milk 70, egg_yolk 14, cornstarch 5, butter 12, dark_chocolate 22, heavy_cream 20, vanilla 1
+14 deck_bake Bake sponge at 175C for 20m
+13 simmer_sauce Boil pastry cream 90s; chill
+1 temper_fudge Fill, glaze with ganache and set
++ b | Cape Cranberry-Lime Cooler | 13
+vodka 50, cranberry_juice 90, lime_juice 15, club_soda 50, ice 150
+0 shake_and_top Build over ice and top with soda
+
+@ mccormick-schmicks | McCormick & Schmick's | Seafood
++ a | Crab, Shrimp and Artichoke Dip | 21
+crab_meat 60, shrimp 50, artichoke_heart 60, cream_cheese 40, parmesan 18, mayo 14, baguette 60, hot_sauce 2
+0 deck_bake Mix with cooked 63C shrimp; bake at 200C for 15m until bubbling, 74C; serve with toast
++ k | Stuffed Salmon with Crab, Shrimp and Brie | 39
+salmon 180, crab_meat 40, shrimp 35, brie 25, butter 16, lemon_juice 8, white_wine 25, asparagus 90
+2 cold_set Pocket salmon and fill; chill
+0 deck_bake Bake at 200C for 17m to 63C in the stuffing; lemon butter over
++ k | Cashew-Crusted Tilapia with Jamaican Rum Butter | 29
+tilapia 190, cashew 28, panko 12, egg 15, butter 22, dark_rum 15, brown_sugar 8, lime_juice 8, white_rice 60
+0 skillet_sear Crust and pan-fry 3m per side to 63C
+0 simmer_sauce Reduce rum and sugar, mount butter, sharpen with lime
++ d | Upside-Down Apple Pie with Cinnamon Ice Cream | 13
+apple 140, puff_pastry 70, brown_sugar 24, butter 16, walnut 14, cinnamon 1, vanilla_ice_cream 70
+1 simmer_sauce Caramelize apples in butter and sugar with walnuts
+0 deck_bake Cover with pastry; bake at 200C for 28m; invert
++ b | Perfect Pear Collins | 15
+gin 50, pear 50, lemon_juice 22, simple_syrup 14, club_soda 80, ice 150
+0 shake_and_top Shake strained pear with gin and lemon; top
+
+@ eddie-vs | Eddie V's Prime Seafood | Seafood and steak
++ a | Kung Pao-Style Crispy Calamari | 23
+calamari 160, potato_starch 28, cashew 16, dried_chili 2, tamari 12, sugar 8, rice_vinegar 8, scallion 8, cabbage 30, neutral_oil 12
+0 air_fry Dredge and crisp at 210C for 6m
+0 wok_toss Toss with chili-tamari glaze, cashew and scallion
++ k | Chilean Sea Bass Steamed Hong Kong Style | 54
+sea_bass 220, tamari 22, ginger 8, scallion 12, shiitake 40, spinach 80, sesame_oil 5, neutral_oil 10
+0 steam_basket Steam over ginger 9m to 63C
+0 simmer_sauce Pour hot scallion oil and warm tamari broth over
++ k | Parmesan-Crusted Sole with Lemon Garlic Butter | 42
+sole 190, parmesan 22, panko 15, egg 15, butter 22, lemon_juice 12, garlic 5, cherry_tomato 60, arugula 25
+0 skillet_sear Crust and brown 2m per side to 63C
+0 simmer_sauce Melt lemon garlic butter; finish with tomato and arugula
++ d | Dark Chocolate Lava Cake with Raspberry | 16
+dark_chocolate 58, butter 44, egg 50, egg_yolk 16, sugar 26, flour 11, vanilla_ice_cream 60, raspberry 20
+4 cold_rest_batter Chill batter in buttered molds
+0 deck_bake Bake at 220C for 11m to 71C; unmold
++ b | Pomegranate Cosmopolitan | 19
+vodka 50, orange_liqueur 18, pomegranate_juice 35, lime_juice 16, ice 130
+0 hard_shake_strain Shake 12s; strain up
+
+@ ocean-prime | Ocean Prime | Seafood and steak
++ a | Crispy Calamari with Sweet Chili and Pecans | 23
+calamari 160, potato_starch 26, chili_paste 9, honey 14, rice_vinegar 8, pecan 14, cilantro 3, neutral_oil 12
+0 air_fry Dredge and crisp at 210C for 6m
+0 wok_toss Gloss with chili-honey glaze; add candied pecans
++ k | Teriyaki Salmon with Shiitake Sticky Rice | 46
+salmon 200, tamari 20, mirin 18, brown_sugar 10, sushi_rice 65, shiitake 50, ginger 5, snow_peas 50, sesame_seed 3
+1 cook_sushi_rice Cook rice; fold in braised shiitake
+0 salamander_sear Broil salmon with repeated glaze to 52C core, or 63C
++ k | Blackened Snapper with Corn Spoon Bread | 45
+snapper 200, cajun_spice 6, butter 22, cornmeal 28, corn 60, milk 70, egg 25, jalapeno 6, mayo 12, lime_juice 5
+1 deck_bake Bake corn spoon bread at 180C for 28m to 74C
+0 skillet_sear Blacken fish in smoking cast iron 3m per side to 63C; jalapeno-corn tartar
++ d | Ten-Layer Carrot Cake with Pineapple Syrup | 16
+carrot 60, flour 40, sugar 40, egg 32, neutral_oil 28, cream_cheese 45, butter 14, powdered_sugar 30, pineapple 40, cinnamon 1, baking_powder 1
+24 deck_bake Bake thin sheets at 170C for 14m
+23 cold_set Stack ten layers with cream cheese icing; chill overnight
+0 simmer_sauce Reduce pineapple to a syrup and spoon around
++ b | Berries and Bubbles | 19
+vodka 35, blackberry 35, lemon_juice 12, simple_syrup 12, prosecco 90, ice 80
+0 shake_and_top Shake first four, strain and top with prosecco
+
+@ chart-house | Chart House | Waterfront seafood
++ a | Spiced Ahi and Avocado Stack | 21
+ahi_tuna 110, avocado 60, cucumber 30, mango 30, tamari 10, chili_paste 4, mayo 10, sushi_rice 40, rice_vinegar 5
+2 cook_sushi_rice Cook and season rice; cool
+0 slice_and_plate Dice previously frozen sashimi-grade tuna; layer in a ring mold
++ k | Macadamia-Crusted Mahi with Mango Relish | 40
+mahi 200, macadamia 28, panko 12, egg 15, mango 50, lime_juice 8, butter 16, tamari 5, white_rice 60, peanut 5
+0 skillet_sear Crust and brown 2m per side; finish at 200C to 63C
+0 simmer_sauce Whisk warm butter with tamari and peanut; relish on top
++ k | Shrimp Fresca with Tomato, Feta and Angel Hair | 34
+shrimp 170, pasta 80, tomato 110, feta 30, garlic 6, basil 4, olive_oil 14, white_wine 30
+0 boil_pasta Cook angel hair 2m
+0 skillet_sear Sear shrimp to 63C with garlic; add wine, tomato, feta and pasta
++ d | Hot Chocolate Lava Cake with Almond Toffee | 16
+dark_chocolate 58, butter 48, egg 50, egg_yolk 16, sugar 34, flour 12, almond 10, vanilla_ice_cream 70
+4 cold_rest_batter Chill batter in molds; cook almond toffee to 150C and crush
+0 deck_bake Bake at 220C for 11m to 71C; top with ice cream and toffee
++ b | Mai Tai with Fresh Lime and Orgeat | 16
+rum 35, dark_rum 25, orange_liqueur 12, lime_juice 25, orgeat 15, mint 2, ice 170
+0 shake_and_top Shake, pour over crushed ice, float dark rum
+
+@ pappadeaux | Pappadeaux Seafood Kitchen | Cajun and Gulf seafood
++ a | Crispy Cajun Chicken Bites with Creole Dip | 18
+chicken_thigh 150, buttermilk 40, cornmeal 22, flour 18, cajun_spice 4, mayo 24, dijon 6, neutral_oil 10
+6 marinate Brine 2cm pieces in seasoned buttermilk
+0 air_fry Dredge and crisp at 205C for 10m to 74C core
++ k | Crawfish Etouffee over Dirty Rice | 29
+crawfish 150, butter 28, flour 16, onion 50, celery 30, bell_pepper 35, garlic 5, chicken_stock 130, cajun_spice 4, white_rice 70, scallion 6
+1 simmer_sauce Cook a blond roux 12m; sweat trinity and add stock
+0 simmer_sauce Fold in crawfish and heat to 74C; serve over rice
++ k | Blackened Catfish with Shrimp and Crab in Brown Butter | 34
+catfish 190, shrimp 60, crab_meat 40, cajun_spice 6, butter 28, lemon_juice 8, white_rice 60, green_beans 70
+0 skillet_sear Blacken fish 3m per side to 63C; cook shrimp to 63C
+0 simmer_sauce Brown butter, warm crab in it and spoon over
++ d | Sweet Potato-Pecan Pie | 12
+sweet_potato 60, pecan 30, egg 28, brown_sugar 26, corn_syrup 22, flour 26, butter 18, vanilla 1
+16 par_bake_crust Roll and blind-bake crust at 190C for 15m
+14 bake_and_chill_pie Layer sweet potato and pecan custard; bake at 165C to 90C; cool
+0 whip_and_garnish Serve warm with cream if wanted
++ b | Frozen Peach Hurricane | 14
+rum 35, dark_rum 15, peach 60, passion_fruit 25, lime_juice 15, simple_syrup 14, ice 180
+0 blend_frozen Blend 18s until smooth
+
+@ tommy-bahama | Tommy Bahama Restaurant | Island
++ a | Coconut Shrimp with Papaya-Mango Chutney | 21
+shrimp 150, coconut_flakes 25, panko 20, egg 20, flour 12, mango 40, papaya 30, lime_juice 8, neutral_oil 10
+1 simmer_sauce Simmer fruit chutney 15m and chill
+0 air_fry Bread shrimp and crisp at 195C for 9m to 63C
++ k | Macadamia-Crusted Snapper with Wasabi Soy Butter | 42
+snapper 200, macadamia 26, panko 12, egg 15, butter 24, tamari 10, wasabi 3, asparagus 80, jasmine_rice 60
+0 skillet_sear Crust and brown; finish at 200C to 63C
+0 simmer_sauce Mount butter into tamari and wasabi
++ k | Thai Shrimp and Scallops in Coconut Curry | 39
+shrimp 100, scallop 100, coconut_milk 130, curry_paste 14, mushroom 45, asparagus 50, jasmine_rice 70, basil 4, lime_juice 8, fish_sauce 5
+0 skillet_sear Sear scallops and shrimp to 63C
+0 simmer_sauce Fry paste, add coconut milk, fish sauce and vegetables 6m
++ d | Pina Colada Cake | 14
+flour 38, sugar 42, egg 30, butter 20, coconut_milk 28, pineapple 40, dark_rum 8, white_chocolate 16, heavy_cream 35, coconut_flakes 10, baking_powder 1
+24 deck_bake Bake at 170C for 24m; soak with rum syrup
+23 cold_set Fill with pineapple and white chocolate mousse; chill
++ b | Blood Orange and Aperitivo Mai Tai | 17
+rum 45, bitter_aperitif 15, blood_orange_juice 35, lime_juice 20, orgeat 12, ice 170
+0 shake_and_top Shake and pour over crushed ice

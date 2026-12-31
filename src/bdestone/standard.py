@@ -97,6 +97,30 @@ SOPHIES_BAKERIES_STANDARD: dict[str, Any] = {
             "commercial_existence": "Non-existent as a unified robotic residential bar module; specified for SophiesBakeries standard",
             "grababot_primitives": ["chill_bar_batch", "blend_frozen", "dial_espresso", "hard_shake_strain", "prep_citrus_rim", "shake_and_top", "cold_marry_batch", "stir_and_strain", "cold_press_apple"],
         },
+        {
+            "domain": "8. Induction Wok, Pasta, Sauce & Steam Line",
+            "menu_coverage": ["Pan-Asian stir-fries", "Fresh and dried pasta", "Pan sauces, chowders and fondue", "Soup dumplings and steamed fish"],
+            "technical_requirements": [
+                "3.5 kW curved-coil induction to recover wok heat between 150g batches",
+                "Rolling boil held in 8 L of salted water with a pasta basket lift",
+                "Stacked bamboo steaming at 100C for 8 portions",
+            ],
+            "hardware_spec": "Curved Induction Wok Hob + Two-Zone Induction Saucepot Range + 3-Tier Bamboo Steamer",
+            "commercial_existence": "Available (prosumer/commercial crossover)",
+            "grababot_primitives": ["wok_toss", "boil_pasta", "boil_and_mash", "simmer_sauce", "steam_basket", "fold_dumplings"],
+        },
+        {
+            "domain": "9. Griddle, Charcoal Grill, Low Braise & Water-Bath Baking",
+            "menu_coverage": ["Burgers and teppan", "Wood-grilled steaks, fish and fajitas", "Short ribs, ragu and carnitas", "Cheesecakes and custards", "Chopped salads"],
+            "technical_requirements": [
+                "230C flat-top with even heat across the full plate",
+                "Covered braising at 140C-150C for up to 4h",
+                "Gentle 145C-160C water-bath baking to a 66C cheesecake or 82C custard center",
+            ],
+            "hardware_spec": "Cast-Iron Griddle and Press + Konro Grill + Deck Oven with Water-Bath Pan",
+            "commercial_existence": "Available (prosumer/commercial crossover)",
+            "grababot_primitives": ["griddle_press", "char_grill", "braise_low", "water_bath_bake", "toss_salad"],
+        },
     ],
 }
 

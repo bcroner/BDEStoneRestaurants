@@ -2,7 +2,8 @@ import argparse, json, sqlite3
 from collections import defaultdict
 from pathlib import Path
 from .cart import build_grocery_cart
-from .catalog import APPETIZERS, BEVERAGES, DESSERTS, GEAR_MANIFEST, RECIPES, SEASONALS_AND_SUSHI
+from .catalog import APPETIZERS, BEVERAGES, DESSERTS, GEAR_MANIFEST, MENUS, RECIPES, SEASONALS_AND_SUSHI, dinner_specs, dishes_for
+from .menu_docs import render_menu_text
 from .nutrition import calculate_nutrition
 from .pairings import recommend_pairing
 from .scheduler import schedule_breaker_loads
@@ -110,10 +111,11 @@ def main() -> None:
     cmds = [
         "seed", "list", "bar", "appetizer", "dessert", "seasonal",
         "prep", "shop", "nutrition", "cart", "grababot", "gear",
-        "standard", "schedule", "stream", "dinner", "add", "serve", "ticket", "pair",
+        "menus", "menu", "standard", "schedule", "stream", "dinner", "add", "serve", "ticket", "pair",
     ]
     p.add_argument("command", choices=cmds)
     p.add_argument("--slug", default="houstons-french-dip")
+    p.add_argument("--menu", default="", choices=["", *MENUS], metavar="MENU", help="limit to one restaurant menu; see `bdestone menus`")
     p.add_argument("--guests", type=int, default=HOUSEHOLD_CAPACITY)
     p.add_argument("--subpanel-amps", type=int, default=100)
     p.add_argument("--json", action="store_true")
@@ -146,7 +148,25 @@ def main() -> None:
     args = p.parse_args()
     conn = init_db()
 
-    if args.command == "standard":
+    in_menu = {r["slug"] for r in dishes_for(args.menu)} if args.menu else None
+
+    def dinner_courses() -> list[tuple[str, str]]:
+        if args.menu:
+            return dinner_specs(args.menu)
+        return [
+            ("cocktail", args.cocktail),
+            ("appetizer", args.appetizer),
+            ("overnight_bread", args.bread),
+            ("entree", args.entree),
+            ("dessert", args.dessert),
+        ]
+
+    if args.command == "menus":
+        for m in MENUS.values():
+            print(f"{m['slug']:24} {m['inspired_by']} | {m['cuisine']} | {len(dishes_for(m['slug']))} dishes")
+    elif args.command == "menu":
+        print(render_menu_text(args.menu or "cheesecake-factory"))
+    elif args.command == "standard":
         rep = get_standard_report(args.guests)
         if args.json:
             print(json.dumps(rep, indent=2))
@@ -160,13 +180,7 @@ def main() -> None:
                 print(f"  Status:   {cap['commercial_existence']}")
                 print(f"  Bots:     {', '.join(cap['grababot_primitives'])}")
     elif args.command == "schedule":
-        specs = [
-            ("cocktail", args.cocktail),
-            ("appetizer", args.appetizer),
-            ("overnight_bread", args.bread),
-            ("entree", args.entree),
-            ("dessert", args.dessert),
-        ]
+        specs = dinner_courses()
         courses = [build_grababot_payload(conn, s, args.diet, r, guests=args.guests) for r, s in specs]
         sched = schedule_breaker_loads(courses, subpanel_amps=args.subpanel_amps)
         if args.json:
@@ -240,8 +254,10 @@ def main() -> None:
             print(f"  - {g}")
     elif args.command in ("list", "bar", "appetizer", "dessert", "seasonal"):
         where = f"WHERE category='{args.command}'" if args.command != "list" else ""
-        sql = f"SELECT category, concept, dish, menu_price_usd, home_cost_usd, lead_time_hours FROM recipes {where}"
-        for cat, c, d, m, h, lt in conn.execute(sql):
+        sql = f"SELECT category, concept, dish, menu_price_usd, home_cost_usd, lead_time_hours, slug FROM recipes {where}"
+        for cat, c, d, m, h, lt, slug in conn.execute(sql):
+            if in_menu is not None and slug not in in_menu:
+                continue
             print(f"[{cat.upper()} | {c}] {d} ({lt}h): ${m:.2f} -> ${h:.2f} (save ${m-h:.2f})")
     elif args.command == "prep":
         row = conn.execute(
@@ -270,7 +286,9 @@ def main() -> None:
         totals = defaultdict(float)
         dishes = []
         scale = max(1, args.guests)
-        for dish, ing_json in conn.execute("SELECT dish, ingredients_json FROM recipes"):
+        for dish, ing_json, slug in conn.execute("SELECT dish, ingredients_json, slug FROM recipes"):
+            if in_menu is not None and slug not in in_menu:
+                continue
             dishes.append(dish)
             for k, v in json.loads(ing_json).items():
                 totals[k] += v * scale
@@ -279,10 +297,12 @@ def main() -> None:
     elif args.command == "shop":
         totals = defaultdict(float)
         scale = max(1, args.guests)
-        for (ing_json,) in conn.execute("SELECT ingredients_json FROM recipes"):
+        for ing_json, slug in conn.execute("SELECT ingredients_json, slug FROM recipes"):
+            if in_menu is not None and slug not in in_menu:
+                continue
             for k, v in json.loads(ing_json).items():
                 totals[k] += v * scale
-        print(f"Full Portfolio Shopping List ({args.guests} guests, grams):")
+        print(f"{MENUS[args.menu]['inspired_by'] if args.menu else 'Full Portfolio'} Shopping List ({args.guests} guests, grams):")
         for k, v in sorted(totals.items()):
             print(f"  {k}: {v:g}g")
     elif args.command == "grababot":
@@ -291,13 +311,7 @@ def main() -> None:
         payload = build_grababot_payload(conn, args.slug, args.diet, guests=args.guests)
         stream_recipe(payload, udp_host=args.udp_host, udp_port=args.udp_port, ws_port=args.ws_port, speed=args.speed)
     elif args.command == "dinner":
-        specs = [
-            ("cocktail", args.cocktail),
-            ("appetizer", args.appetizer),
-            ("overnight_bread", args.bread),
-            ("entree", args.entree),
-            ("dessert", args.dessert),
-        ]
+        specs = dinner_courses()
         courses = [build_grababot_payload(conn, s, args.diet, r, guests=args.guests) for r, s in specs]
         m_tot = sum(c["menu_price_usd"] for c in courses)
         h_tot = sum(c["home_cost_usd"] for c in courses)

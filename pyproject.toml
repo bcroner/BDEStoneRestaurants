@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "bdestone-restaurants"
-version = "1.6.0"
-description = "Open-source Hillstone Restaurant Group scratch culinary, bar, pastry, and GrabABot automation suite"
+version = "1.7.0"
+description = "Open-source polished-casual and steakhouse knockoff menus: scratch culinary, bar, pastry, and GrabABot automation suite"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "GPL-3.0-or-later" }
@@ -15,3 +15,7 @@ bdestone = "bdestone.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+"bdestone" = ["ingredients.tsv"]
+"bdestone.menus" = ["*.menu"]

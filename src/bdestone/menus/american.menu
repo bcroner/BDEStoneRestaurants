@@ -1,0 +1,420 @@
+@ cheesecake-factory | The Cheesecake Factory | American
++ a | Crispy Avocado Egg Rolls with Tamarind-Cashew Dip | 17
+avocado 130, sun_dried_tomato 12, red_onion 10, cilantro 4, lime_juice 6, egg_roll_wrapper 60, neutral_oil 10, cashew 15, tamarind_paste 8, honey 12
+1 cold_set Fold diced avocado, tomato, onion, cilantro and lime; roll tight and chill 30m
+0 air_fry Brush with oil and crisp at 200C for 10m, turning once; slice on the bias
+0 emulsify_dip Blend cashew, tamarind and honey with a splash of warm water
++ a | Buffalo Chicken Fritters with Blue Cheese and Celery | 16
+chicken_breast 130, buttermilk 40, flour 25, panko 25, hot_sauce 20, butter 10, blue_cheese 20, sour_cream 25, celery 40, neutral_oil 8
+4 marinate Mince chicken, bind with half the hot sauce, brine in buttermilk
+0 air_fry Dredge in flour and panko; crisp at 205C for 12m to 74C core
+0 emulsify_dip Whisk remaining hot sauce with butter to glaze; crumble blue cheese into sour cream
++ k | Madeira-Mushroom Chicken with Asparagus and Fontina | 27
+chicken_breast 200, mushroom 90, asparagus 80, fontina 35, madeira 60, beef_stock 80, butter 20, shallot 15, potato 200, heavy_cream 30
+2 boil_and_mash Simmer potatoes until tender; rice and fold with cream and half the butter
+1 skillet_sear Pound chicken to 12mm and sear 4m per side to 74C core
+0 simmer_sauce Brown mushrooms, reduce madeira and stock by two-thirds, mount with butter
+0 salamander_sear Top chicken with asparagus and fontina; broil 90s and sauce
++ k | Cajun Chicken and Shrimp Jambalaya over Linguine | 27
+chicken_breast 110, shrimp 100, bell_pepper 60, onion 50, tomato 80, tomato_paste 12, cajun_spice 6, chicken_stock 120, pasta 90, olive_oil 12, garlic 5
+1 simmer_sauce Sweat peppers, onion, garlic and spice; add tomato and stock and reduce 20m
+0 skillet_sear Sear chicken to 74C core and shrimp until opaque, 63C
+0 boil_pasta Cook linguine 1m short of al dente and finish in the sauce
++ k | Sweet-Chili Crispy Shrimp and Chicken with Coconut Curry | 26
+chicken_breast 100, shrimp 90, coconut_milk 120, curry_paste 14, snow_peas 40, carrot 40, shiitake 35, white_rice 80, potato_starch 20, peanut 10, coconut_flakes 6, neutral_oil 10
+1 simmer_sauce Fry curry paste, add coconut milk and simmer 15m
+0 air_fry Dust protein in starch; crisp at 205C, chicken to 74C core
+0 wok_toss Flash vegetables 90s, add sauce, serve over steamed rice with peanut and coconut
++ k | Four-Cheese Penne with Marinara and Ricotta | 23
+pasta 110, mozzarella 40, fontina 20, parmesan 15, ricotta 45, tomato_passata 180, garlic 6, basil 4, olive_oil 14
+2 simmer_sauce Bloom garlic in oil; simmer passata 45m with basil stem
+0 boil_pasta Cook penne al dente; toss with sauce and melting cheeses
+0 salamander_sear Blister 90s; finish with cold ricotta and torn basil
++ k | Grilled Chicken, Avocado and Corn Chopped Salad | 22
+chicken_breast 160, romaine 120, avocado 70, corn 50, tomato 70, bacon 20, blue_cheese 20, apple 40, olive_oil 20, red_wine_vinegar 10, dijon 4
+4 marinate Coat chicken in a third of the oil, salt and pepper
+0 char_grill Grill chicken to 74C core; rest 5m and dice
+0 toss_salad Dice everything to 10mm; dress with vinegar, dijon and oil
++ d | New York Cheesecake with Sour Cream Cap and Strawberries | 12
+cream_cheese 110, sugar 30, egg 28, sour_cream 25, heavy_cream 12, graham_crumbs 20, butter 9, strawberry 45, vanilla 1, lemon_juice 2
+26 par_bake_crust Press buttered crumbs in the ring; bake 175C for 9m
+25 water_bath_bake Mix cream cheese at 21C on low, no added air; bake at 150C in a water bath to 66C center
+24 cold_set Cool in the open oven 1h, spread sour cream, chill overnight
+0 slice_and_plate Cut with a hot wet knife; top with sugared strawberries
++ d | Raspberry and White Chocolate Cheesecake | 13
+cream_cheese 105, sugar 26, egg 27, white_chocolate 24, raspberry 35, heavy_cream 15, chocolate_cookie_crumbs 20, butter 8, vanilla 1
+26 simmer_sauce Cook raspberries with a little sugar, strain and cool
+25 water_bath_bake Fold melted white chocolate into batter; swirl puree; bake at 150C to 66C center
+24 cold_set Cool slowly, then chill overnight
+0 whip_and_garnish Whip cream; finish with white chocolate curls
++ d | Peanut Butter Fudge Cheesecake | 13
+cream_cheese 100, sugar 26, egg 26, peanut_butter 24, dark_chocolate 28, heavy_cream 22, chocolate_cookie_crumbs 20, butter 8, peanut 6
+25 water_bath_bake Beat peanut butter into batter; bake at 150C in a water bath to 66C center
+24 cold_set Chill overnight in the ring
+1 temper_fudge Emulsify chocolate and cream at 45C; pour and set
+0 slice_and_plate Finish with chopped peanuts and a hot-knife slice
++ b | Strawberry-Peach Vodka Lemonade | 14
+vodka 50, strawberry 50, peach 40, lemon_juice 25, simple_syrup 20, club_soda 60, ice 150
+1 chill_bar_batch Blend and strain strawberry and peach; chill
+0 shake_and_top Shake with vodka, lemon and syrup; top with soda
++ s | Miso-Glazed Salmon with Snow Peas and Rice | 27
+salmon 190, miso 16, mirin 14, sugar 6, tamari 8, snow_peas 70, white_rice 80, butter 10, ginger 4
+12 marinate Coat salmon in miso, mirin, sugar and tamari
+0 salamander_sear Wipe off excess and broil 7m to 52C core for medium, or 63C fully cooked
+0 wok_toss Flash snow peas with ginger; mount pan juices with butter and serve on rice
+
+@ grand-lux-cafe | Grand Lux Cafe | American
++ a | Asian Glazed Chicken Wings with Sesame and Scallion | 17
+chicken_wing 260, tamari 18, honey 18, ginger 5, garlic 5, rice_vinegar 8, sesame_seed 3, scallion 8, potato_starch 12
+12 dry_brine Salt and starch the wings; dry uncovered at 2C
+0 air_fry Crisp at 205C for 24m to 85C for tender dark meat (74C minimum)
+0 simmer_sauce Reduce tamari, honey, ginger, garlic and vinegar to a glaze; toss
++ k | Lemon Chicken Piccata over Angel Hair | 26
+chicken_breast 190, flour 15, lemon_juice 25, white_wine 50, chicken_stock 80, capers 10, butter 28, pasta 85, parsley 4, olive_oil 10
+0 skillet_sear Dredge thin cutlets and brown to 74C core
+0 simmer_sauce Reduce wine, stock and lemon by half; add capers and mount butter
+0 boil_pasta Cook angel hair 2m and gloss with sauce
++ k | Red Wine Short Rib with Mashed Potatoes | 34
+short_rib 320, red_wine 150, beef_stock 200, onion 60, carrot 50, celery 30, tomato_paste 15, potato 220, butter 25, milk 40, thyme 1
+24 dry_brine Salt short rib and dry uncovered at 2C
+6 braise_low Brown hard, then braise covered at 150C for 3h30m until 95C and tender
+1 boil_and_mash Rice potatoes; fold in butter and warm milk
+0 simmer_sauce Strain and reduce braise to a glaze
++ d | Warm Molten Chocolate Cake with Vanilla Ice Cream | 13
+dark_chocolate 55, butter 45, egg 50, egg_yolk 16, sugar 28, flour 12, vanilla_ice_cream 60
+6 cold_rest_batter Melt chocolate and butter, fold in eggs, sugar and flour; chill in buttered molds
+0 deck_bake Bake at 220C for 11m: edges set, center loose, 71C; unmold and add ice cream
++ b | Blood Orange Margarita | 15
+tequila 50, orange_liqueur 20, blood_orange_juice 45, lime_juice 20, agave 8, salt 1, ice 140
+1 prep_citrus_rim Squeeze citrus; half-rim the glass with salt
+0 hard_shake_strain Shake 12s and strain over fresh ice
+
+@ bjs-brewhouse | BJ's Restaurant & Brewhouse | American brewhouse
++ a | Spinach-Artichoke Stuffed Mushrooms | 13
+mushroom 150, spinach 60, artichoke_heart 40, cream_cheese 35, parmesan 12, garlic 4, panko 10
+2 emulsify_dip Wilt and squeeze spinach; mix with artichoke, cheeses and garlic
+0 deck_bake Stuff caps, top with panko and bake at 200C for 18m
++ k | Deep-Dish Pizza with Sausage, Peppers and Mushroom | 24
+bread_flour 95, water 62, yeast 1, olive_oil 14, mozzarella 85, tomato_passata 70, italian_sausage 60, bell_pepper 30, mushroom 25, salt 2
+26 mix_dough Mix a 65 percent hydration dough with half the oil
+24 cold_proof Bulk cold-proof at 3C overnight
+2 par_bake_crust Press in an oiled steel pan, proof 90m and par-bake at 230C for 7m
+0 deck_bake Layer cheese to the edge, sauce, fully cooked 71C sausage and vegetables; bake 14m
++ k | Slow-Roasted Tri-Tip with Horseradish Cream | 27
+sirloin 230, salt 3, pepper 2, garlic 5, horseradish 10, sour_cream 30, potato 220, butter 12, broccoli 90
+24 dry_brine Rub roast with salt, pepper and garlic; dry at 2C
+3 deck_bake Roast at 110C to 54C core; rest 25m
+0 slice_and_plate Slice across the grain; serve with baked potato, broccoli and horseradish cream
++ d | Skillet Chocolate Chunk Cookie Sundae | 11
+flour 38, butter 30, brown_sugar 28, sugar 12, egg 14, dark_chocolate 30, vanilla_ice_cream 90, vanilla 1, baking_powder 0.6, salt 0.6
+24 cold_rest_batter Cream butter and sugars, add egg, flour and chunks; rest overnight
+0 skillet_bake Bake in a 15cm cast-iron pan at 190C for 12m; top with ice cream
++ b | House Stout Black-and-White Float | 11
+stout_beer 240, vanilla_ice_cream 90, espresso 20, dark_chocolate 6
+1 chill_bar_batch Chill stout and glass to 2C
+0 shake_and_top Pour stout over ice cream and espresso; grate chocolate over
+
+@ yard-house | Yard House | American
++ a | Ahi Tuna Poke Nachos on Wonton Crisps | 19
+ahi_tuna 110, wonton_wrapper 40, avocado 50, tamari 12, sesame_oil 4, chili_paste 6, mayo 14, scallion 8, sesame_seed 3, nori 1, neutral_oil 5
+1 cold_set Dice sashimi-grade previously frozen tuna; hold at 2C
+0 air_fry Crisp oiled wonton triangles at 180C for 5m
+0 slice_and_plate Dress tuna with tamari and sesame oil; stripe with chili mayo
++ k | Nashville-Style Hot Chicken with Sweet Potato Waffle | 25
+chicken_thigh 200, buttermilk 70, flour 60, cayenne 3, paprika 3, brown_sugar 8, neutral_oil 18, sweet_potato 60, egg 25, milk 40, maple_syrup 25, baking_powder 2, pickle 25
+12 marinate Brine thighs in buttermilk with half the cayenne
+0 air_fry Dredge and crisp at 200C for 20m to 80C core (74C minimum)
+0 griddle_press Cook sweet potato batter in a waffle iron 5m; brush chicken with cayenne oil
++ k | Carne Asada Tacos with Crisp Cheese Crust | 21
+skirt_steak 150, corn_tortilla 75, jack_cheese 45, avocado 45, salsa_verde 35, white_onion 15, cilantro 4, lime_juice 10, garlic 5
+4 marinate Marinate steak in lime and garlic
+0 griddle_press Fry cheese under tortillas until a crust forms
+0 char_grill Grill steak hot 2m per side to 54C, or 63C; chop and fill
++ d | Lemon Souffle Cake with Raspberry | 12
+egg 55, sugar 32, lemon_juice 25, butter 14, flour 14, milk 50, raspberry 35, heavy_cream 25
+3 water_bath_bake Fold whipped whites into lemon batter; bake at 165C in a water bath 35m to 74C
+0 whip_and_garnish Serve warm with raspberries and soft cream
++ b | Spiced Pear Bourbon Highball | 14
+bourbon 50, pear 50, lemon_juice 15, honey 12, ginger 3, club_soda 80, ice 150
+3 chill_bar_batch Blend and strain pear with honey and ginger
+0 shake_and_top Shake with bourbon and lemon; top with soda
+
+@ lazy-dog | Lazy Dog Restaurant & Bar | American
++ a | Wok-Fired Calamari with Chili and Basil | 17
+calamari 160, potato_starch 25, egg 15, jalapeno 10, garlic 6, basil 5, tamari 8, lime_juice 8, neutral_oil 15
+2 marinate Tenderize rings in egg and salt; drain
+0 air_fry Dredge in starch and crisp at 210C for 6m
+0 wok_toss Toss 30s with chili, garlic, basil, tamari and lime
++ k | Campfire Pot Roast with Root Vegetables | 27
+short_rib 250, onion 60, carrot 80, potato 160, mushroom 50, beef_stock 180, red_wine 60, tomato_paste 12, rosemary 1, butter 12
+24 dry_brine Salt beef overnight at 2C
+5 braise_low Brown, then braise at 150C for 3h with vegetables added for the last hour, to 95C
+0 simmer_sauce Reduce the liquid and swirl in butter
++ k | Bison Meatloaf with Mushroom Gravy and Red Potatoes | 25
+ground_bison 170, bacon 15, onion 35, egg 15, breadcrumbs 18, worcestershire 6, mushroom 60, beef_stock 80, potato 200, butter 18, flour 6
+3 cold_set Mix gently, form and chill to set
+1 deck_bake Bake at 175C to 71C core; rest 10m
+0 simmer_sauce Brown mushrooms, make a light roux gravy; serve over smashed potatoes
++ d | Butter Cake with Berries and Vanilla Ice Cream | 12
+butter 40, sugar 40, egg 28, flour 32, cream_cheese 25, strawberry 40, blueberry 25, vanilla_ice_cream 60, vanilla 1
+5 deck_bake Bake a dense butter cake at 165C for 30m; cool
+0 skillet_sear Toast the cut faces in butter; add berries and ice cream
++ b | Blueberry Lemon Drop | 14
+vodka 50, blueberry 40, lemon_juice 25, orange_liqueur 12, simple_syrup 15, ice 130
+2 chill_bar_batch Muddle and strain blueberries with syrup
+0 hard_shake_strain Shake hard 12s; strain into a sugared coupe
+
+@ claim-jumper | Claim Jumper | American
++ a | Loaded Potato Skins with Bacon and Cheddar | 14
+potato 260, cheddar 55, bacon 25, sour_cream 30, chives 4, butter 10
+3 deck_bake Bake potatoes at 205C for 55m; cool and scoop to 8mm walls
+0 air_fry Butter the shells, crisp at 210C for 8m, fill with cheddar and bacon and melt
++ k | Whiskey-Glazed Baby Back Ribs with Slaw | 32
+baby_back_ribs 450, brown_sugar 20, paprika 4, chili_powder 3, bourbon 15, ketchup 35, cider_vinegar 15, cabbage 90, mayo 15
+24 dry_brine Rub ribs with sugar, salt and spice overnight
+5 smoke_protein Smoke at 120C for 4h to 93C and tender
+0 salamander_sear Lacquer with bourbon glaze and caramelize 2m; serve with slaw
++ k | Chicken Pot Pie with Flaky Pastry Lid | 23
+chicken_thigh 150, puff_pastry 80, carrot 45, celery 30, onion 40, peas 35, chicken_stock 130, heavy_cream 40, butter 18, flour 14, thyme 1
+4 simmer_sauce Poach chicken in stock to 74C; build a veloute, fold in vegetables
+3 cold_set Chill filling so the pastry stays cold
+0 deck_bake Lid with pastry, egg-free cream wash, bake at 205C for 28m to 74C center
++ d | Six-Layer Chocolate Fudge Cake | 14
+flour 40, cocoa 14, sugar 55, egg 28, buttermilk 45, neutral_oil 20, espresso 25, dark_chocolate 40, heavy_cream 40, butter 12
+24 deck_bake Bake thin chocolate layers at 170C for 16m
+23 temper_fudge Make a 1:1 ganache with butter and cool to spreadable
+22 cold_set Stack six layers and chill overnight; serve at 18C
++ b | Prospector's Peach Bourbon Smash | 13
+bourbon 55, peach 60, lemon_juice 20, simple_syrup 15, mint 3, ice 150
+0 shake_and_top Muddle peach and mint; shake and pour over crushed ice
+
+@ houlihans | Houlihan's | American
++ a | Herb-Cheese Stuffed Mushrooms in Crisp Crumb | 14
+mushroom 150, cream_cheese 40, chives 4, garlic 4, parsley 3, flour 15, egg 20, panko 30, neutral_oil 10, horseradish 5, sour_cream 20
+4 cold_set Pipe herbed cream cheese into caps; chill firm
+0 air_fry Bread and crisp at 200C for 11m; serve with horseradish cream
++ k | Chicken Avocado Burger with Lime Aioli | 19
+ground_chicken 170, avocado 55, brioche_bun 75, jack_cheese 25, tomato 35, mayo 15, lime_juice 6, romaine 20, jalapeno 6
+2 cold_set Mix chicken with jalapeno; form and chill patties
+0 griddle_press Griddle 5m per side to 74C core; melt cheese and build with lime aioli
++ k | Seared Tilapia with Mango Salsa and Coconut Rice | 24
+tilapia 180, mango 70, red_onion 12, cilantro 4, lime_juice 10, white_rice 75, coconut_milk 60, olive_oil 10, green_beans 80
+1 cold_set Mix mango salsa and chill
+0 steam_basket Cook rice in coconut milk; steam beans
+0 skillet_sear Sear fish 3m per side to 63C
++ d | Warm Apple-Caramel Crostata | 11
+apple 130, flour 40, butter 28, sugar 14, brown_sugar 10, cinnamon 1, caramel 20, vanilla_ice_cream 50
+6 cold_rest_batter Make a cold butter dough and rest
+0 deck_bake Fold dough over spiced apples; bake at 200C for 32m; caramel and ice cream
++ b | Cucumber-Elderflower Gin Cooler | 13
+gin 50, elderflower_liqueur 15, cucumber 40, lime_juice 20, simple_syrup 10, club_soda 70, ice 150
+0 shake_and_top Muddle cucumber, shake, double-strain and top
+
+@ j-alexanders | J. Alexander's | American wood-fired
++ a | Smoked Salmon Dip with Toasted Sourdough | 18
+salmon 90, cream_cheese 30, mayo 12, dijon 4, capers 6, lemon_juice 6, chives 3, sourdough 70
+12 dry_brine Cure salmon lightly in salt and sugar at 2C
+4 smoke_protein Hot-smoke at 90C to 63C core; chill
+0 emulsify_dip Flake into cream cheese, mayo, lemon and capers; serve with toast
++ k | Slow-Roasted Prime Rib with Au Jus | 46
+prime_rib_roast 380, salt 5, pepper 3, garlic 5, rosemary 1, beef_stock 100, potato 200, sour_cream 20, butter 12, horseradish 10
+24 dry_brine Salt and dry roast uncovered at 2C
+5 deck_bake Roast at 105C to 52C core, or 63C; rest 30m
+0 salamander_sear Crisp the cap 3m; slice and ladle reduced jus
++ k | Wood-Grilled Cilantro Shrimp with Couscous | 33
+shrimp 190, cilantro 8, lime_juice 12, garlic 6, olive_oil 15, couscous 60, cherry_tomato 60, zucchini 70
+1 marinate Marinate shrimp 30m in cilantro, garlic, lime and oil
+0 char_grill Grill over hardwood 2m per side until opaque, 63C; serve over couscous and vegetables
++ d | Carrot Cake with Cream Cheese Frosting | 13
+carrot 50, flour 35, sugar 35, egg 28, neutral_oil 25, walnut 14, pineapple 15, cream_cheese 35, butter 12, powdered_sugar 25, cinnamon 1, baking_powder 1
+24 deck_bake Bake at 170C for 32m; cool completely
+23 whip_and_garnish Whip cream cheese frosting, stack, chill overnight; serve at 18C
++ b | Smoked Maple Old Fashioned | 17
+bourbon 60, maple_syrup 8, bitters 2, orange_peel 3, ice 90
+0 stir_and_strain Stir 30 turns, strain over one large cube, express orange peel
+
+@ firebirds | Firebirds Wood Fired Grill | American wood-fired
++ a | Lobster and Spinach Queso with Tortilla Chips | 19
+lobster_meat 55, jack_cheese 60, milk 45, cream_cheese 20, spinach 35, poblano 20, tomato 25, corn_tortilla 70, neutral_oil 8
+0 simmer_sauce Melt cheeses gently in milk; fold in poblano, spinach and lobster cooked to 63C
+0 air_fry Crisp oiled tortilla wedges at 190C for 7m
++ k | Wood-Grilled Filet with Chile-Lime Butter | 45
+beef_filet 200, butter 18, lime_juice 5, chili_powder 1, sweet_potato 180, asparagus 90, olive_oil 8
+12 dry_brine Salt filet and dry at 2C
+0 char_grill Grill over oak to 54C core, or 63C; rest under chile-lime butter with grilled vegetables
++ k | Pecan-Crusted Trout with Brown Butter | 30
+trout 190, pecan 30, panko 12, egg 15, butter 22, lemon_juice 8, green_beans 100, white_rice 60
+1 cold_set Press pecan-panko crust on the flesh side; chill
+0 skillet_sear Sear crust-side first 4m, flip and cook to 63C
+0 simmer_sauce Brown butter, stop with lemon; spoon over with beans and rice
++ d | Creme Brulee Cheesecake | 12
+cream_cheese 100, sugar 32, egg_yolk 25, egg 12, heavy_cream 25, vanilla_bean 1, graham_crumbs 18, butter 8
+25 water_bath_bake Bake vanilla custard-style batter at 145C in a water bath to 66C center
+24 cold_set Chill overnight
+0 salamander_sear Sugar the top and torch or broil to glass
++ b | Double-Pineapple Infused Vodka Martini | 15
+vodka 65, pineapple 60, ice 120
+24 cold_marry_batch Steep vodka on fresh pineapple at 3C
+0 hard_shake_strain Shake until frothy and strain up
+
+@ coopers-hawk | Cooper's Hawk Winery & Restaurants | American wine country
++ a | Asian Ahi Tuna Sashimi on Crisp Wontons | 20
+ahi_tuna 110, wonton_wrapper 35, avocado 45, cucumber 30, tamari 10, wasabi 3, mayo 12, sesame_seed 4, neutral_oil 5
+0 air_fry Crisp oiled wontons at 180C for 5m
+0 slice_and_plate Slice sashimi-grade previously frozen tuna 6mm; plate with avocado and wasabi aioli
++ k | Red Wine-Braised Short Ribs with Crisp Onions | 38
+short_rib 320, red_wine 160, beef_stock 180, carrot 60, onion 70, garlic 6, potato 200, butter 22, milk 35, flour 12, neutral_oil 8
+24 dry_brine Salt ribs and dry at 2C
+6 braise_low Brown and braise at 150C for 3h30m to 95C
+0 air_fry Flour sliced onion and crisp at 190C for 10m
+0 simmer_sauce Reduce braise to a glaze; serve over mash
++ k | Pistachio-Crusted Grouper with Citrus Butter | 38
+grouper 190, pistachio 25, panko 12, dijon 5, butter 22, orange_juice 30, lemon_juice 8, white_wine 30, asparagus 100, farro 50
+0 deck_bake Brush fish with dijon, press on pistachio crumb, bake at 205C for 12m to 63C
+0 simmer_sauce Reduce wine and citrus; mount butter; serve with farro and asparagus
++ d | Salted Caramel Creme Brulee | 11
+heavy_cream 110, egg_yolk 38, sugar 28, caramel 15, salt 0.5, vanilla_bean 1
+12 water_bath_bake Bake custard at 150C in a water bath to 82C, just trembling
+11 cold_set Chill overnight
+0 salamander_sear Sugar and caramelize the top
++ b | Red Sangria with Stone Fruit | 13
+red_wine 140, brandy 15, orange_juice 40, peach 40, apple 20, simple_syrup 10, ice 100
+12 cold_marry_batch Steep fruit in wine, brandy and juice at 3C
+0 shake_and_top Pour over ice with the fruit
+
+@ seasons-52 | Seasons 52 | American seasonal
++ a | Lobster and Fresh Mozzarella Flatbread | 21
+bread_flour 45, water 28, yeast 0.4, olive_oil 6, lobster_meat 60, mozzarella 45, scallion 8, bell_pepper 20, lemon_juice 4
+24 cold_proof Mix and cold-proof a thin flatbread dough
+0 deck_bake Stretch very thin; bake at 260C for 5m, top with mozzarella and cooked 63C lobster, bake 2m more
++ k | Cedar Plank-Roasted Salmon with Roasted Vegetables | 32
+salmon 190, dijon 6, brown_sugar 5, lemon_juice 6, broccolini 80, carrot 60, potato 120, olive_oil 10
+2 marinate Soak plank; glaze salmon
+0 deck_bake Roast on the plank at 205C for 14m to 52C core, or 63C; roast vegetables alongside
++ k | Caramelized Sea Scallops over Roasted Mushroom Risotto | 38
+scallop 170, risotto_rice 65, mushroom 80, parmesan 15, butter 12, white_wine 40, chicken_stock 220, shallot 12, neutral_oil 8
+0 simmer_sauce Toast rice, add wine, then hot stock in stages for 18m; finish with mushroom and parmesan
+0 skillet_sear Dry scallops well; sear 2m, flip 1m to 63C and baste
++ d | Mini Key Lime Shooter | 6
+condensed_milk 35, lime_juice 14, egg_yolk 8, graham_crumbs 10, butter 4, heavy_cream 18
+8 bake_and_chill_pie Bake lime custard to 74C, chill and pipe over buttered crumbs in a small glass
+0 whip_and_garnish Top with soft cream
++ b | Cucumber-Basil Gin Smash | 16
+gin 55, cucumber 45, basil 4, lime_juice 22, agave 12, ice 150
+0 hard_shake_strain Muddle, shake hard, double-strain over fresh ice
+
+@ true-food-kitchen | True Food Kitchen | American wellness
++ a | Charred Cauliflower with Harissa Tahini and Dates | 16
+cauliflower 220, tahini 20, harissa 8, dates 20, pistachio 10, olive_oil 14, lemon_juice 10, mint 3
+0 char_grill Char florets over high heat 10m until tender
+0 emulsify_dip Whisk tahini, harissa, lemon and cold water; finish with dates, pistachio and mint
++ k | Ancient Grains Bowl with Miso Sweet Potato | 21
+farro 40, quinoa 35, sweet_potato 120, miso 10, shiitake 50, snow_peas 40, avocado 50, hemp_seed 10, tamari 6, olive_oil 10
+2 steam_basket Cook farro and quinoa separately; cool
+0 deck_bake Roast miso-glazed sweet potato at 210C for 24m
+0 wok_toss Flash shiitake and snow peas; assemble with avocado and hemp
++ k | Grass-Fed Burger with Mushroom, Gruyere and Umami Glaze | 23
+ground_beef 180, mushroom 50, gruyere 30, brioche_bun 75, arugula 15, tamari 5, balsamic 8, mayo 12, onion 40
+1 simmer_sauce Caramelize onion; reduce balsamic and tamari
+0 griddle_press Griddle patty to 71C core; melt gruyere over mushrooms and build
++ d | Flourless Chocolate Cake with Cacao Nibs | 13
+dark_chocolate 60, almond_flour 18, egg 45, maple_syrup 28, coconut_oil 22, cocoa 5, vanilla 1, cacao_nib 4
+6 deck_bake Whip eggs and maple; fold in chocolate and almond flour; bake at 160C for 26m to 74C
+0 slice_and_plate Serve at 20C with nibs
++ b | Zero-Proof Pomegranate-Hibiscus Refresher | 9
+hibiscus_tea 140, pomegranate_juice 60, lime_juice 15, honey 12, club_soda 60, ice 130
+3 chill_bar_batch Cold-steep hibiscus and strain
+0 shake_and_top Shake with juices and honey; top with soda
+
+@ teds-montana-grill | Ted's Montana Grill | American West
++ a | Bison Chili with Cheddar and Onion | 12
+ground_bison 110, kidney_beans 60, tomato_passata 90, onion 35, chili_powder 5, cumin 2, cheddar 15, beef_stock 60, garlic 4
+4 braise_low Brown bison to 71C, bloom spices and simmer low for 2h
+0 slice_and_plate Top with cheddar and raw onion
++ k | Bison Burger with Blistered Jalapeno and Pepper Jack | 21
+ground_bison 200, jack_cheese 30, jalapeno 18, brioche_bun 75, tomato 35, romaine 15, red_onion 12, butter 6
+1 cold_set Form loosely packed patties; chill
+0 griddle_press Sear in butter to 71C core; add cheese and blistered jalapeno
++ k | Cedar Plank Salmon with Squash Casserole | 30
+salmon 190, zucchini 130, onion 25, cheddar 20, egg 15, cracker_crumbs 12, butter 10, lemon_juice 5
+2 marinate Soak cedar plank; season salmon
+0 deck_bake Bake casserole at 190C for 25m to 74C; roast planked salmon 13m to 52C, or 63C
++ d | Strawberry Shortcake on Buttermilk Biscuit | 10
+flour 45, butter 18, buttermilk 35, sugar 14, strawberry 110, heavy_cream 40, baking_powder 2
+2 marinate Macerate strawberries with sugar
+0 deck_bake Bake biscuits at 220C for 13m
+0 whip_and_garnish Split, fill and top with cream
++ b | Montana Mule with Ginger and Lime | 13
+vodka 50, lime_juice 18, ginger_beer 130, ice 150
+0 shake_and_top Build in a cold copper mug and stir once
+
+@ culinary-dropout | Culinary Dropout | American gastropub
++ a | Soft Pretzel Bites with Provolone Fondue | 17
+bread_flour 70, water 40, yeast 0.7, butter 8, baking_soda 4, salt 1.5, provolone 45, milk 45, flour 4
+24 cold_proof Mix a stiff dough and cold-proof
+0 deck_bake Dip in hot baking-soda water, salt and bake at 220C for 13m
+0 simmer_sauce Make a light bechamel; melt in provolone off heat
++ k | Honey-Drizzled Fried Chicken with Biscuit | 27
+chicken_thigh 230, buttermilk 90, flour 85, potato_starch 20, butter 18, honey 22, paprika 2, baking_powder 3, potato 150, neutral_oil 12
+12 marinate Brine chicken in seasoned buttermilk
+0 deck_bake Bake buttermilk biscuits at 220C for 13m
+0 air_fry Double-dredge; crisp at 195C for 24m to 80C core (74C minimum); drizzle honey
++ k | Prosciutto-Wrapped Pork Tenderloin with Apple | 29
+pork_tenderloin 190, prosciutto 30, apple 70, brussels_sprouts 100, cider_vinegar 8, butter 14, dijon 5
+2 cold_set Wrap tenderloin tightly and chill
+0 skillet_sear Brown all sides and finish at 190C to 63C; rest 5m
+0 simmer_sauce Glaze apples and sprouts with vinegar, dijon and butter
++ d | Salted Caramel Custard with Crisp Caramel Corn | 11
+milk 80, heavy_cream 50, egg_yolk 26, sugar 18, caramel 22, cornstarch 4, popcorn 8, salt 0.5
+8 simmer_sauce Cook custard to 82C; strain
+7 cold_set Set in glasses overnight
+0 whip_and_garnish Finish with caramel corn and cream
++ b | Rosemary Paloma | 15
+tequila 50, grapefruit_juice 70, lime_juice 15, agave 10, rosemary 1, club_soda 60, salt 1, ice 150
+0 shake_and_top Shake with rosemary, strain and top
+
+@ lucilles-bbq | Lucille's Smokehouse Bar-B-Que | Southern barbecue
++ a | Cornmeal Fried Green Tomatoes with Remoulade | 15
+green_tomato 160, cornmeal 30, flour 15, egg 20, buttermilk 25, mayo 22, capers 5, cajun_spice 2, neutral_oil 12
+0 air_fry Dredge slices and crisp at 200C for 12m, turning once
+0 emulsify_dip Stir mayo, capers and spice
++ k | Hickory-Smoked Beef Brisket with Baked Beans | 31
+brisket 300, salt 4, pepper 4, white_beans 90, molasses 12, ketchup 20, bacon 12, onion 25, cider_vinegar 8
+26 dry_brine Rub with salt and coarse pepper
+14 smoke_protein Smoke at 120C to 95C core; wrap at 74C; rest 1h above 60C
+3 braise_low Simmer beans with bacon, molasses and ketchup
+0 slice_and_plate Slice 6mm against the grain
++ k | Shrimp and Cheddar Grits with Andouille | 27
+shrimp 160, andouille 45, grits 55, cheddar 30, butter 12, milk 100, bell_pepper 40, garlic 5, cajun_spice 3, chicken_stock 60
+1 simmer_sauce Whisk grits into milk and water; cook 40m and finish with cheddar
+0 skillet_sear Brown andouille to 74C, then shrimp to 63C; deglaze with stock
++ d | Banana Pudding with Vanilla Wafers | 9
+milk 120, egg_yolk 18, sugar 24, cornstarch 7, banana 70, vanilla_wafers 25, heavy_cream 30, butter 5, vanilla 1
+8 simmer_sauce Cook pudding to a boil, 90s, and strain
+7 cold_set Layer with banana and wafers; chill
+0 whip_and_garnish Top with cream and crumbs
++ b | Mason Jar Blackberry Bourbon Lemonade | 14
+bourbon 50, blackberry 40, lemon_juice 28, simple_syrup 22, club_soda 60, ice 160
+0 shake_and_top Muddle berries, shake and top
+
+@ wildfire | Wildfire | American wood-fired
++ a | Roasted Tomato and Goat Cheese Crostini Bake | 15
+goat_cheese 60, cherry_tomato 110, garlic 5, basil 4, olive_oil 12, baguette 60
+0 deck_bake Roast tomatoes at 220C for 15m, add goat cheese and warm 6m; serve with toast
++ k | Horseradish-Crusted Filet | 48
+beef_filet 210, horseradish 15, panko 14, butter 14, parsley 3, potato 200, sour_cream 20, green_beans 90
+12 dry_brine Salt filet and dry at 2C
+0 char_grill Grill to 49C core
+0 salamander_sear Cap with horseradish crumb and broil to 54C core, or 63C
++ k | Spit-Style Roasted Herb Half Chicken | 28
+half_chicken 480, lemon_juice 12, rosemary 2, thyme 1, garlic 8, butter 12, potato 200, broccoli 80
+24 dry_brine Salt and herb the bird; dry uncovered
+1 deck_bake Roast at 220C for 45m to 74C in the thigh; rest 10m and glaze with pan juices
++ d | Triple-Layer Key Lime Pie | 12
+condensed_milk 70, lime_juice 26, egg_yolk 17, graham_crumbs 28, butter 13, cream_cheese 25, heavy_cream 25, sugar 6
+14 par_bake_crust Press and bake crumb crust at 175C for 10m
+13 bake_and_chill_pie Bake lime custard at 160C to 74C; chill, then layer with cream cheese mousse
+0 whip_and_garnish Finish with cream and zest
++ b | Classic Gin Martini with Blue Cheese Olives | 17
+gin 70, dry_vermouth 12, olives 15, blue_cheese 5, ice 130
+0 stir_and_strain Stir 40 turns to -4C; strain up with stuffed olives

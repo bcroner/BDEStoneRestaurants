@@ -36,7 +36,10 @@ jobs:
           bdestone bar
           bdestone appetizer
           bdestone dessert
+          bdestone menus
+          bdestone menu --menu cheesecake-factory
           bdestone dinner --diet high_protein --dry-run
+          bdestone dinner --menu pf-changs --dry-run
 
   docker-verify:
     runs-on: ubuntu-latest

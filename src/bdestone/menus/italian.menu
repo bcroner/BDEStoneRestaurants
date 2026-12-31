@@ -1,0 +1,159 @@
+@ maggianos | Maggiano's Little Italy | Italian-American
++ a | Crispy Zucchini Fritte with Lemon Aioli | 15
+zucchini 180, flour 15, egg 25, panko 32, parmesan 10, mayo 24, lemon_juice 8, garlic 3, neutral_oil 10
+0 air_fry Bread batons and crisp at 205C for 11m
+0 emulsify_dip Stir lemon and garlic into mayo
++ k | Rigatoni with Roasted Chicken, Mushroom and Marsala | 25
+pasta 100, chicken_thigh 130, mushroom 80, marsala 45, heavy_cream 60, parmesan 15, balsamic 8, onion 30, garlic 5, basil 4, olive_oil 10
+1 deck_bake Roast balsamic chicken at 210C for 28m to 74C or higher; pull
+0 simmer_sauce Brown mushrooms and onion, reduce marsala, add cream
+0 boil_pasta Finish rigatoni in the sauce with parmesan
++ k | House Lasagna with Beef and Sausage | 26
+lasagna_sheet 65, ground_beef 70, italian_sausage 50, ricotta 65, mozzarella 55, parmesan 15, tomato_passata 150, egg 10, garlic 4, basil 3
+26 braise_low Brown meats to 71C; simmer with passata for 2h
+24 cold_set Layer and chill overnight so slices hold
+0 deck_bake Bake at 180C for 50m to 74C center; rest 15m
++ d | Iced Lemon Crescent Cookies | 8
+flour 42, butter 24, sugar 20, lemon_juice 8, powdered_sugar 20, egg_yolk 6
+4 cold_rest_batter Mix short dough and chill
+0 deck_bake Bake crescents at 170C for 13m; glaze with lemon icing
++ b | Italian Margarita with Amaretto | 14
+tequila 40, amaretto 20, orange_juice 20, lime_juice 22, agave 8, ice 140
+0 hard_shake_strain Shake and strain over fresh ice
+
+@ north-italia | North Italia | Modern Italian
++ a | White Truffle Garlic Bread with Ricotta | 16
+ciabatta 90, ricotta 45, mozzarella 30, butter 14, garlic 6, truffle_oil 2, chives 3
+0 deck_bake Butter with garlic, top with cheeses and bake at 230C for 7m; truffle oil off heat
++ k | Hand-Cut Pasta with Bolognese | 25
+semolina 45, flour 45, egg 55, ground_beef 60, ground_pork 45, pancetta 15, tomato_paste 20, tomato_passata 60, milk 30, white_wine 30, carrot 20, celery 15, onion 25, parmesan 15
+5 braise_low Brown meats to 71C; simmer with soffritto, wine, milk and tomato for 3h
+2 mix_dough Knead egg pasta and rest 1h; roll and cut tagliatelle
+0 boil_pasta Cook 2m; emulsify with ragu and parmesan
++ k | Margherita-Style Pizza with Hot Soppressata and Honey | 21
+bread_flour 130, water 85, yeast 0.5, salt 3, tomato_passata 70, mozzarella 90, soppressata 35, honey 8, basil 3, olive_oil 6
+26 mix_dough Mix 65 percent hydration dough
+24 cold_proof Ball and cold-proof 24h
+0 deck_bake Bake on a 290C steel for 6m; finish with honey and basil
++ d | Salted Caramel Budino | 12
+milk 90, heavy_cream 50, egg_yolk 22, brown_sugar 20, cornstarch 5, caramel 18, salt 0.6, hazelnut 8
+8 simmer_sauce Cook custard to a boil 90s; strain
+7 cold_set Set overnight
+0 whip_and_garnish Top with caramel, hazelnut and cream
++ b | Sparkling Sicilian Lemon Spritz | 14
+prosecco 90, limoncello 30, lemon_juice 10, club_soda 40, ice 120
+0 shake_and_top Build over ice
+
+@ il-fornaio | Il Fornaio | Regional Italian
++ a | Tomato Bruschetta on Grilled House Bread | 14
+ciabatta 80, tomato 120, garlic 5, basil 5, olive_oil 16, salt 1
+1 marinate Salt diced tomato and drain; dress with oil and basil
+0 char_grill Grill bread and rub with garlic
++ k | Butternut Squash Ravioli with Brown Butter and Walnut | 26
+flour 60, egg 38, butternut_squash 110, parmesan 18, butter 28, walnut 14, sage 2, nutmeg 0.2
+4 deck_bake Roast squash at 200C for 45m; dry, puree with parmesan
+2 fold_dumplings Roll sheets thin; fill and seal
+0 boil_pasta Cook 3m; gloss with sage brown butter and walnuts
++ k | Rosemary Rotisserie-Style Chicken with Roasted Potatoes | 27
+half_chicken 460, rosemary 3, garlic 8, lemon_juice 10, white_wine 25, potato 220, olive_oil 14, spinach 70
+24 dry_brine Salt with rosemary and garlic; dry at 2C
+1 deck_bake Roast over potatoes at 215C for 45m to 74C in the thigh; rest
++ d | Classic Tiramisu | 12
+ladyfingers 32, mascarpone 65, egg_yolk 20, sugar 22, espresso 45, marsala 8, heavy_cream 25, cocoa 3
+14 whip_and_garnish Cook yolks, sugar and marsala to 71C; whip and fold with mascarpone and cream
+13 cold_set Layer with espresso-dipped ladyfingers; chill overnight
+0 slice_and_plate Dust with cocoa
++ b | Negroni | 15
+gin 30, bitter_aperitif 30, sweet_vermouth 30, orange_peel 3, ice 120
+0 stir_and_strain Stir 30 turns; strain over a large cube
+
+@ carrabbas | Carrabba's Italian Grill | Italian-American
++ a | Hand-Rolled Mozzarella Rolls with Marinara | 13
+mozzarella 90, flour 12, egg 22, breadcrumbs 28, tomato_passata 70, garlic 3, basil 2, neutral_oil 9
+4 cold_set Bread twice and freeze firm
+0 air_fry Crisp at 200C for 7m; serve with warm marinara
++ k | Grilled Chicken with Goat Cheese, Sun-Dried Tomato and Basil | 25
+chicken_breast 200, goat_cheese 35, sun_dried_tomato 18, basil 4, lemon_juice 12, butter 20, white_wine 25, broccoli 90, garlic 4
+0 char_grill Grill chicken to 74C core
+0 simmer_sauce Reduce wine and lemon with tomatoes; mount butter; top chicken with goat cheese and sauce
++ k | Fennel Sausage and Lentil Soup | 14
+italian_sausage 80, lentils 55, carrot 30, celery 25, onion 35, zucchini 35, tomato 50, chicken_stock 260, garlic 4
+2 braise_low Brown sausage to 71C; simmer with lentils and vegetables 50m
++ d | Chocolate Rum Brownie Trifle | 11
+dark_chocolate 38, butter 24, egg 25, sugar 28, flour 14, dark_rum 10, heavy_cream 60, milk 40, cocoa 5
+8 deck_bake Bake brownie at 170C for 22m to 74C; soak with rum
+6 cold_set Layer with chocolate mousse and cream; chill
++ b | Blackberry Red Sangria | 12
+red_wine 130, brandy 15, blackberry 35, orange_juice 35, simple_syrup 12, ice 110
+8 cold_marry_batch Steep and chill
+0 shake_and_top Pour over ice
+
+@ brio | Brio Italian Grille | Tuscan
++ a | Roasted Red Pepper and Mozzarella Flatbread | 15
+bread_flour 50, water 32, yeast 0.4, olive_oil 7, bell_pepper 50, mozzarella 45, goat_cheese 15, basil 3, balsamic 6
+24 cold_proof Mix and cold-proof dough
+0 deck_bake Stretch thin, top and bake at 260C for 7m; drizzle balsamic
++ k | Lobster and Shrimp Fettuccine in Spiced Tomato Cream | 34
+fresh_pasta 130, lobster_meat 60, shrimp 80, tomato_passata 70, heavy_cream 60, garlic 5, chili_flake 0.5, white_wine 25, butter 10, basil 3
+0 skillet_sear Sear shrimp to 63C; deglaze with wine
+0 simmer_sauce Reduce passata, chili and cream; warm lobster to 63C
+0 boil_pasta Cook fettuccine 2m and toss
++ k | Crisp Chicken Milanese with Arugula and Tomato | 27
+chicken_breast 190, flour 14, egg 25, panko 34, parmesan 14, arugula 35, cherry_tomato 60, lemon_juice 10, olive_oil 20
+2 cold_set Pound to 8mm, bread and chill
+0 skillet_sear Shallow-fry 3m per side to 74C core; pile with dressed arugula
++ d | Vanilla Bean Panna Cotta with Berries | 10
+heavy_cream 90, milk 45, sugar 18, gelatin 1.4, vanilla_bean 1, raspberry 25, strawberry 25
+10 simmer_sauce Bloom gelatin; dissolve in warm vanilla cream at 60C
+9 cold_set Set overnight and unmold
+0 slice_and_plate Spoon macerated berries over
++ b | White Peach Bellini | 13
+prosecco 110, peach 50, simple_syrup 6
+2 chill_bar_batch Puree, strain and chill peach
+0 shake_and_top Spoon puree in the flute and top slowly
+
+@ buca-di-beppo | Buca di Beppo | Family-style Italian
++ a | Garlic Mussels in Spicy Tomato Broth | 17
+mussels 300, tomato_passata 90, garlic 8, white_wine 45, chili_flake 0.5, olive_oil 12, parsley 3, ciabatta 60
+0 simmer_sauce Bloom garlic, add wine, tomato and mussels; cover 5m until open, 63C; discard any that stay shut
++ k | Giant Half-Pound Meatball with Spaghetti | 24
+ground_beef 130, ground_pork 95, breadcrumbs 22, milk 30, egg 20, parmesan 15, garlic 5, tomato_passata 180, pasta 95, basil 3
+3 cold_set Soak crumbs in milk, mix gently, form and chill
+1 deck_bake Roast at 200C for 25m, then simmer in sauce to 71C core
+0 boil_pasta Cook spaghetti and finish in the sauce
++ k | Chicken Limone with Capers | 24
+chicken_breast 200, flour 14, lemon_juice 28, chicken_stock 70, butter 26, capers 10, olive_oil 10, parsley 3
+0 skillet_sear Dredge cutlets and brown to 74C core
+0 simmer_sauce Reduce lemon and stock; mount butter, add capers
++ d | Cannoli with Pistachio and Chocolate Chip | 10
+flour 24, butter 5, marsala 8, ricotta 70, powdered_sugar 18, dark_chocolate 10, pistachio 8, neutral_oil 6
+12 cold_set Drain ricotta overnight, sweeten and chill
+2 air_fry Wrap thin dough on tubes, oil and crisp at 190C for 9m
+0 slice_and_plate Fill to order; dip ends in pistachio and chocolate
++ b | Amalfi Lemon Drop | 13
+vodka 40, limoncello 25, lemon_juice 20, simple_syrup 12, ice 130
+0 hard_shake_strain Shake and strain up
+
+@ california-pizza-kitchen | California Pizza Kitchen | California pizza
++ a | Spinach-Artichoke Dip with Flatbread | 15
+spinach 80, artichoke_heart 60, cream_cheese 40, parmesan 15, heavy_cream 25, garlic 4, bread_flour 45, water 28, yeast 0.4
+24 cold_proof Cold-proof a flatbread dough
+0 emulsify_dip Fold squeezed spinach and artichoke into warm cheeses
+0 deck_bake Bake flatbread at 260C for 5m and dip until bubbling
++ k | Barbecue Chicken Pizza with Smoked Gouda and Red Onion | 21
+bread_flour 125, water 81, yeast 0.5, chicken_breast 90, bbq_sauce 45, gouda 40, mozzarella 50, red_onion 25, cilantro 4, salt 2.5
+26 mix_dough Mix and divide dough
+24 cold_proof Cold-proof 24h
+1 char_grill Grill chicken to 74C, dice and toss in sauce
+0 deck_bake Bake at 280C for 7m; cilantro off heat
++ k | Thai Peanut Chicken Linguine with Cucumber and Sprouts | 21
+pasta 95, chicken_breast 120, peanut_butter 28, tamari 14, honey 10, ginger 5, lime_juice 10, carrot 30, bean_sprouts 40, scallion 8, cilantro 3
+0 skillet_sear Sear chicken to 74C core and slice
+0 boil_pasta Cook linguine; toss in whisked peanut-ginger sauce with cooked sprouts and vegetables
++ d | Warm Butter Cake with Whipped Cream | 12
+butter 42, sugar 44, egg 28, flour 34, cream_cheese 20, heavy_cream 35, vanilla 1
+5 deck_bake Bake at 165C for 30m to 74C
+0 griddle_press Crisp the cut faces in butter; serve with cream
++ b | California Avocado-Lime Frozen Margarita | 14
+tequila 50, orange_liqueur 15, avocado 35, lime_juice 25, agave 15, ice 180
+0 blend_frozen Blend 20s to silk
