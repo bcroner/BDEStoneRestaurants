@@ -1,7 +1,9 @@
 import argparse, json, sqlite3
 from collections import defaultdict
 from pathlib import Path
+from .cart import build_grocery_cart
 from .catalog import APPETIZERS, BEVERAGES, DESSERTS, GEAR_MANIFEST, RECIPES, SEASONALS_AND_SUSHI
+from .nutrition import calculate_nutrition
 from .stream import stream_dinner_batch, stream_recipe
 
 DB_PATH = Path("bdestone.sqlite")
@@ -54,6 +56,7 @@ def build_grababot_payload(conn: sqlite3.Connection, slug: str, diet: str, cours
     ).fetchone()
     if not row:
         raise SystemExit(f"Unknown slug: {slug}")
+    ing = json.loads(row[6])
     return {
         "target_system": "bcroner/GrabABot",
         "kitchen_standard": "bcroner/SophiesBakeries-Entry",
@@ -64,15 +67,17 @@ def build_grababot_payload(conn: sqlite3.Connection, slug: str, diet: str, cours
         "menu_price_usd": row[3],
         "home_cost_usd": row[4],
         "diet_profile": diet,
+        "nutrition": calculate_nutrition(ing, diet),
         "required_gear": json.loads(row[5]),
-        "ingredients_g": json.loads(row[6]),
+        "ingredients_g": ing,
         "execution_schedule": json.loads(row[7]),
     }
 
 def main() -> None:
     parser = argparse.ArgumentParser(prog="bdestone")
-    parser.add_argument("command", choices=["seed", "list", "bar", "appetizer", "dessert", "seasonal", "prep", "shop", "grababot", "gear", "stream", "dinner"])
-    parser.add_argument("--slug", default="rd-kitchen-california-roll")
+    parser.add_argument("command", choices=["seed", "list", "bar", "appetizer", "dessert", "seasonal", "prep", "shop", "nutrition", "cart", "grababot", "gear", "stream", "dinner"])
+    parser.add_argument("--slug", default="houstons-french-dip")
+    parser.add_argument("--retailer", choices=["erewhon", "whole_foods", "instacart"], default="erewhon")
     parser.add_argument("--cocktail", default="honor-bar-frozen-screwdriver")
     parser.add_argument("--appetizer", default="hillstone-wood-grilled-globe-artichoke")
     parser.add_argument("--bread", default="sophies-bakery-overnight-brioche-cinnamon-roll")
@@ -98,7 +103,9 @@ def main() -> None:
     elif args.command == "prep":
         row = conn.execute("SELECT dish, ingredients_json, timeline_json, swaps_json FROM recipes WHERE slug=?", (args.slug,)).fetchone()
         dish, ing, tl, swaps = row[0], json.loads(row[1]), json.loads(row[2]), json.loads(row[3])
+        nut = calculate_nutrition(ing, args.diet)
         print(f"=== {dish} | Diet: {args.diet} ===")
+        print(f"NUTRITION: {nut['calories_kcal']} kcal | P: {nut['protein_g']}g | F: {nut['fat_g']}g | C: {nut['carbs_g']}g | Allergens: {', '.join(nut['allergens']) or 'none'}")
         if args.diet != "standard":
             print(f"SWAP: {swaps[args.diet]}")
         for k, v in ing.items():
@@ -106,6 +113,18 @@ def main() -> None:
         print("Execution Schedule:")
         for step in tl:
             print(f"  T-{step['t_minus_h']:02d}h [{step['bot_action']}]: {step['step']}")
+    elif args.command == "nutrition":
+        row = conn.execute("SELECT dish, ingredients_json FROM recipes WHERE slug=?", (args.slug,)).fetchone()
+        out = {"slug": args.slug, "dish": row[0], **calculate_nutrition(json.loads(row[1]), args.diet)}
+        print(json.dumps(out, indent=2))
+    elif args.command == "cart":
+        totals = defaultdict(float)
+        dishes = []
+        for dish, ing_json in conn.execute("SELECT dish, ingredients_json FROM recipes"):
+            dishes.append(dish)
+            for k, v in json.loads(ing_json).items():
+                totals[k] += v
+        print(json.dumps(build_grocery_cart(dict(totals), retailer=args.retailer, diet=args.diet, target_dishes=dishes), indent=2))
     elif args.command == "shop":
         totals = defaultdict(float)
         for (ing_json,) in conn.execute("SELECT ingredients_json FROM recipes"):
@@ -130,10 +149,12 @@ def main() -> None:
         courses = [build_grababot_payload(conn, slug, args.diet, role) for role, slug in course_specs]
         menu_total = sum(c["menu_price_usd"] for c in courses)
         home_total = sum(c["home_cost_usd"] for c in courses)
+        total_kcal = sum(c["nutrition"]["calories_kcal"] for c in courses)
+        total_prot = sum(c["nutrition"]["protein_g"] for c in courses)
         print(f"=== 5-Course Hillstone-Killer Dinner | Diet: {args.diet} ===")
         for c in courses:
-            print(f"  [{c['course_role'].upper()}] {c['dish']} (menu ${c['menu_price_usd']:.2f} -> home ${c['home_cost_usd']:.2f})")
-        print(f"Total Menu Value: ${menu_total:.2f} | Home Cost: ${home_total:.2f} | Saved: ${menu_total - home_total:.2f}")
+            print(f"  [{c['course_role'].upper()}] {c['dish']} ({c['nutrition']['calories_kcal']} kcal, {c['nutrition']['protein_g']}g P) | menu ${c['menu_price_usd']:.2f} -> home ${c['home_cost_usd']:.2f}")
+        print(f"Totals: {total_kcal:.0f} kcal | {total_prot:.1f}g Protein | Menu ${menu_total:.2f} -> Home ${home_total:.2f} (Saved ${menu_total - home_total:.2f})")
         if not args.dry_run:
             stream_dinner_batch(courses, udp_host=args.udp_host, udp_port=args.udp_port, ws_port=args.ws_port, speed=args.speed)
 
