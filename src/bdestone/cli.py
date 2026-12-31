@@ -6,7 +6,7 @@ from .catalog import APPETIZERS, BEVERAGES, DESSERTS, GEAR_MANIFEST, RECIPES, SE
 from .nutrition import calculate_nutrition
 from .pairings import recommend_pairing
 from .stream import stream_dinner_batch, stream_recipe
-from .ticket import write_station_ticket
+from .ticket import write_dinner_batch_tickets, write_station_ticket
 from .web import serve_storefront
 
 DB_PATH = Path("bdestone.sqlite")
@@ -105,6 +105,7 @@ def main() -> None:
     parser.add_argument("command", choices=["seed", "list", "bar", "appetizer", "dessert", "seasonal", "prep", "shop", "nutrition", "cart", "grababot", "gear", "stream", "dinner", "add", "serve", "ticket", "pair"])
     parser.add_argument("--slug", default="houstons-french-dip")
     parser.add_argument("--all", action="store_true")
+    parser.add_argument("--tickets", action="store_true")
     parser.add_argument("--out-dir", default="tickets")
     parser.add_argument("--pdf", action="store_true")
     parser.add_argument("--dish", default="")
@@ -244,6 +245,17 @@ def main() -> None:
         for c in courses:
             print(f"  [{c['course_role'].upper()}] {c['dish']} ({c['nutrition']['calories_kcal']} kcal, {c['nutrition']['protein_g']}g P) | menu ${c['menu_price_usd']:.2f} -> home ${c['home_cost_usd']:.2f}")
         print(f"Totals: {total_kcal:.0f} kcal | {total_prot:.1f}g Protein | Menu ${menu_total:.2f} -> Home ${home_total:.2f} (Saved ${menu_total - home_total:.2f})")
+
+        if args.tickets:
+            course_meta = {}
+            for _, slug in course_specs:
+                m_row = conn.execute("SELECT concept, swaps_json FROM recipes WHERE slug=?", (slug,)).fetchone()
+                course_meta[slug] = (m_row[0], json.loads(m_row[1]))
+            printed = write_dinner_batch_tickets(courses, course_meta, out_dir=Path(args.out_dir), export_pdf=args.pdf)
+            print(f"[TICKETS] Printed {len(printed['station_tickets'])} station tickets + Sommelier Card -> {printed['full_packet_html']}")
+            if printed["full_packet_pdf"]:
+                print(f"[TICKETS] Combined PDF Packet -> {printed['full_packet_pdf']}")
+
         if not args.dry_run:
             stream_dinner_batch(courses, udp_host=args.udp_host, udp_port=args.udp_port, ws_port=args.ws_port, speed=args.speed)
     conn.close()

@@ -85,3 +85,35 @@ class TestSommelierPairings(unittest.TestCase):
         self.assertIn("Stag's Leap", p["wine_pairing"]["bottle"])
         self.assertEqual(p["recommended_bdestone_cocktail_slug"], "hillstone-the-knickerbocker-manhattan")
         self.assertGreater(p["flight_saved_usd"], 40.0)
+
+class TestBatchDinnerTickets(unittest.TestCase):
+    def test_dinner_batch_tickets_and_sommelier_card(self) -> None:
+        import json, shutil
+        from pathlib import Path
+        from bdestone.cli import build_grababot_payload, init_db
+        from bdestone.ticket import write_dinner_batch_tickets
+        conn = init_db()
+        specs = [
+            ("cocktail", "honor-bar-frozen-screwdriver"),
+            ("appetizer", "hillstone-wood-grilled-globe-artichoke"),
+            ("overnight_bread", "sophies-bakery-overnight-brioche-cinnamon-roll"),
+            ("entree", "houstons-french-dip"),
+            ("dessert", "hillstone-five-nut-brownie"),
+        ]
+        courses = [build_grababot_payload(conn, s, "high_protein", r) for r, s in specs]
+        meta = {}
+        for _, s in specs:
+            row = conn.execute("SELECT concept, swaps_json FROM recipes WHERE slug=?", (s,)).fetchone()
+            meta[s] = (row[0], json.loads(row[1]))
+        conn.close()
+        out_dir = Path("test_dinner_tickets_tmp")
+        try:
+            res = write_dinner_batch_tickets(courses, meta, out_dir=out_dir, export_pdf=False)
+            self.assertEqual(len(res["station_tickets"]), 5)
+            card_text = Path(res["sommelier_card"]).read_text(encoding="utf-8")
+            self.assertIn("Stag&#x27;s Leap", card_text)
+            self.assertIn("20-Year Tawny Port", card_text)
+            packet_text = Path(res["full_packet_html"]).read_text(encoding="utf-8")
+            self.assertIn("page-break-after:always", packet_text)
+        finally:
+            shutil.rmtree(out_dir, ignore_errors=True)
