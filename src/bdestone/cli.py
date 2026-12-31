@@ -1,13 +1,14 @@
 import argparse, json, sqlite3
 from collections import defaultdict
 from pathlib import Path
-from .catalog import APPETIZERS, BEVERAGES, DESSERTS, GEAR_MANIFEST, RECIPES
+from .catalog import APPETIZERS, BEVERAGES, DESSERTS, GEAR_MANIFEST, RECIPES, SEASONALS_AND_SUSHI
 from .stream import stream_dinner_batch, stream_recipe
 
 DB_PATH = Path("bdestone.sqlite")
 BEVERAGE_SLUGS = {b["slug"] for b in BEVERAGES}
 DESSERT_SLUGS = {d["slug"] for d in DESSERTS}
 APPETIZER_SLUGS = {a["slug"] for a in APPETIZERS}
+SEASONAL_SLUGS = {s["slug"] for s in SEASONALS_AND_SUSHI}
 
 def get_category(slug: str) -> str:
     if slug in BEVERAGE_SLUGS:
@@ -16,6 +17,8 @@ def get_category(slug: str) -> str:
         return "appetizer"
     if slug in DESSERT_SLUGS:
         return "dessert"
+    if slug in SEASONAL_SLUGS:
+        return "seasonal"
     return "kitchen"
 
 def init_db() -> sqlite3.Connection:
@@ -68,12 +71,12 @@ def build_grababot_payload(conn: sqlite3.Connection, slug: str, diet: str, cours
 
 def main() -> None:
     parser = argparse.ArgumentParser(prog="bdestone")
-    parser.add_argument("command", choices=["seed", "list", "bar", "appetizer", "dessert", "prep", "shop", "grababot", "gear", "stream", "dinner"])
-    parser.add_argument("--slug", default="houstons-french-dip")
+    parser.add_argument("command", choices=["seed", "list", "bar", "appetizer", "dessert", "seasonal", "prep", "shop", "grababot", "gear", "stream", "dinner"])
+    parser.add_argument("--slug", default="rd-kitchen-california-roll")
     parser.add_argument("--cocktail", default="honor-bar-frozen-screwdriver")
-    parser.add_argument("--appetizer", default="hillstone-chicago-spinach-artichoke-dip")
+    parser.add_argument("--appetizer", default="hillstone-wood-grilled-globe-artichoke")
     parser.add_argument("--bread", default="sophies-bakery-overnight-brioche-cinnamon-roll")
-    parser.add_argument("--entree", default="hillstone-hawaiian-ribeye-garlic-toast")
+    parser.add_argument("--entree", default="hillstone-thai-steak-noodle-salad")
     parser.add_argument("--dessert", default="hillstone-five-nut-brownie")
     parser.add_argument("--diet", choices=["standard", "gluten_free", "dairy_free", "high_protein"], default="standard")
     parser.add_argument("--udp-host", default="127.0.0.1")
@@ -85,10 +88,10 @@ def main() -> None:
     conn = init_db()
 
     if args.command == "gear":
-        print("SophiesBakeries Entry-Level + GrabABot Kitchen, Bar & Pastry Standard:")
+        print("SophiesBakeries Entry-Level + GrabABot Full Station Gear:")
         for g in GEAR_MANIFEST:
             print(f"  - {g}")
-    elif args.command in ("list", "bar", "appetizer", "dessert"):
+    elif args.command in ("list", "bar", "appetizer", "dessert", "seasonal"):
         where = f"WHERE category='{args.command}'" if args.command != "list" else ""
         for cat, c, d, m, h, lt in conn.execute(f"SELECT category, concept, dish, menu_price_usd, home_cost_usd, lead_time_hours FROM recipes {where}"):
             print(f"[{cat.upper()} | {c}] {d} ({lt}h lead): menu ${m:.2f} -> home ${h:.2f} (save ${m-h:.2f})")
@@ -108,7 +111,7 @@ def main() -> None:
         for (ing_json,) in conn.execute("SELECT ingredients_json FROM recipes"):
             for k, v in json.loads(ing_json).items():
                 totals[k] += v
-        print("Full Kitchen + Bar + Pastry Weekly Shopping List (grams):")
+        print("Full Portfolio Weekly Shopping List (grams):")
         for k, v in sorted(totals.items()):
             print(f"  {k}: {v:g}g")
     elif args.command == "grababot":

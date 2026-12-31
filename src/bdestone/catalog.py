@@ -518,3 +518,98 @@ APPETIZERS = [
 ]
 
 RECIPES.extend(APPETIZERS)
+
+GEAR_MANIFEST.extend([
+    "hinoki-sushi-mat-and-yanagiba-knife",
+    "binchotan-konro-hibachi-grill",
+])
+
+SEASONALS_AND_SUSHI = [
+    {
+        "slug": "rd-kitchen-california-roll",
+        "concept": "R+D Kitchen & Honor Bar",
+        "dish": "Warm Koshihikari Rice & Dungeness Crab California Roll",
+        "menu_price_usd": 24.00,
+        "home_cost_usd": 8.60,
+        "lead_time_hours": 3,
+        "gear": ["hinoki-sushi-mat-and-yanagiba-knife"],
+        "ingredients_g": {
+            "koshihikari_sushi_rice_g": 180,
+            "red_akazu_sushi_vinegar_g": 22,
+            "fresh_dungeness_crab_leg_meat_g": 115,
+            "hass_avocado_g": 65,
+            "persian_cucumber_julienne_g": 45,
+            "yaki_sushi_nori_sheet_g": 6,
+            "toasted_white_sesame_seeds_g": 8,
+            "fresh_grated_hon_wasabi_g": 6,
+        },
+        "overnight_timeline": [
+            {"t_minus_h": 3, "step": "Wash Koshihikari rice until clear; soak 30m and cook in dashi-kombu water", "bot_action": "cook_sushi_rice"},
+            {"t_minus_h": 1, "step": "Season warm rice with aged akazu vinegar; chill Dungeness crab and slice avocado", "bot_action": "season_and_prep_roll"},
+            {"t_minus_h": 0, "step": "Roll uramaki on hinoki mat while rice is body-temperature (36C); slice 8 pieces with damp yanagiba", "bot_action": "roll_and_slice_sushi"},
+        ],
+        "swaps": {
+            "gluten_free": "Use 100% brewed gluten-free tamari + pure akazu rice vinegar",
+            "dairy_free": "Naturally 100% dairy-free",
+            "high_protein": "Double Dungeness crab fill to 200g (+19g protein)",
+        },
+    },
+    {
+        "slug": "hillstone-thai-steak-noodle-salad",
+        "concept": "Hillstone & Houston's",
+        "dish": "Chargrilled Prime Filet Thai Steak & Glass Noodle Salad",
+        "menu_price_usd": 33.00,
+        "home_cost_usd": 14.10,
+        "lead_time_hours": 12,
+        "gear": ["immersion-circulator-sous-vide", "infrared-salamander-broiler"],
+        "ingredients_g": {
+            "usda_prime_tenderloin_filet_g": 240,
+            "mung_bean_vermicelli_noodles_g": 95,
+            "mango_julienne_g": 70,
+            "heirloom_cherry_tomatoes_g": 85,
+            "thai_basil_cilantro_mint_g": 35,
+            "roasted_peanuts_g": 28,
+            "red_boat_fish_sauce_lime_dressing_g": 65,
+            "avocado_g": 75,
+        },
+        "overnight_timeline": [
+            {"t_minus_h": 12, "step": "Marinate prime tenderloin in lemongrass, garlic, and tamari at 2C", "bot_action": "marinate"},
+            {"t_minus_h": 1, "step": "Sous vide tenderloin 54C for 55m; hydrate mung bean glass noodles and shock cold", "bot_action": "sous_vide_hold"},
+            {"t_minus_h": 0, "step": "Blister filet 60s under infrared broiler; slice thin over herbs, mango, avocado & lime dressing", "bot_action": "salamander_and_toss"},
+        ],
+        "swaps": {
+            "gluten_free": "100% gluten-free using mung bean noodles and gluten-free tamari",
+            "dairy_free": "Naturally 100% dairy-free",
+            "high_protein": "320g prime tenderloin + roasted edamame crunch (+24g protein)",
+        },
+    },
+    {
+        "slug": "hillstone-wood-grilled-globe-artichoke",
+        "concept": "Hillstone, Rutherford Grill & Los Altos Grill",
+        "dish": "Binchotan-Grilled Jumbo Castroville Artichoke & Meyer Lemon Remoulade",
+        "menu_price_usd": 21.00,
+        "home_cost_usd": 6.45,
+        "lead_time_hours": 2,
+        "gear": ["binchotan-konro-hibachi-grill", "immersion-circulator-sous-vide"],
+        "ingredients_g": {
+            "jumbo_castroville_artichoke_g": 420,
+            "extra_virgin_olive_oil_g": 30,
+            "meyer_lemon_juice_g": 25,
+            "pasture_egg_yolk_remoulade_g": 75,
+            "capers_and_cornichons_g": 18,
+            "smoked_spanish_paprika_g": 2,
+            "maldon_flaky_sea_salt_g": 3,
+        },
+        "overnight_timeline": [
+            {"t_minus_h": 2, "step": "Trim artichoke choke, halve lengthwise, and steam-braise in lemon-herb water until tender", "bot_action": "steam_artichoke"},
+            {"t_minus_h": 0, "step": "Brush cut face with olive oil and char over white-hot binchotan coals 3m; plate with remoulade", "bot_action": "binchotan_char"},
+        ],
+        "swaps": {
+            "gluten_free": "Naturally 100% gluten-free",
+            "dairy_free": "Naturally 100% dairy-free (egg-yolk olive oil remoulade)",
+            "high_protein": "Serve with 90g whipped Greek yogurt-caper remoulade (+11g protein)",
+        },
+    },
+]
+
+RECIPES.extend(SEASONALS_AND_SUSHI)
