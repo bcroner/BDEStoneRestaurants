@@ -5,6 +5,7 @@ from .cart import build_grocery_cart
 from .catalog import APPETIZERS, BEVERAGES, DESSERTS, GEAR_MANIFEST, RECIPES, SEASONALS_AND_SUSHI
 from .nutrition import calculate_nutrition
 from .stream import stream_dinner_batch, stream_recipe
+from .web import serve_storefront
 
 DB_PATH = Path("bdestone.sqlite")
 BEVERAGE_SLUGS = {b["slug"] for b in BEVERAGES}
@@ -23,18 +24,22 @@ def get_category(slug: str) -> str:
         return "seasonal"
     return "kitchen"
 
-def init_db() -> sqlite3.Connection:
-    conn = sqlite3.connect(DB_PATH)
-    conn.execute("DROP TABLE IF EXISTS recipes")
+def init_db(db_path: Path = DB_PATH) -> sqlite3.Connection:
+    conn = sqlite3.connect(db_path)
     conn.execute("""
-        CREATE TABLE recipes (
+        CREATE TABLE IF NOT EXISTS recipes (
             slug TEXT PRIMARY KEY, category TEXT, concept TEXT, dish TEXT,
             menu_price_usd REAL, home_cost_usd REAL, lead_time_hours INTEGER,
-            gear_json TEXT, ingredients_json TEXT, timeline_json TEXT, swaps_json TEXT
+            gear_json TEXT, ingredients_json TEXT, timeline_json TEXT, swaps_json TEXT,
+            is_custom INTEGER DEFAULT 0
         )
     """)
+    cols = {row[1] for row in conn.execute("PRAGMA table_info(recipes)")}
+    if "is_custom" not in cols:
+        conn.execute("ALTER TABLE recipes ADD COLUMN is_custom INTEGER DEFAULT 0")
+    conn.execute("DELETE FROM recipes WHERE is_custom = 0")
     conn.executemany(
-        "INSERT INTO recipes VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+        "INSERT OR REPLACE INTO recipes VALUES (?,?,?,?,?,?,?,?,?,?,?,0)",
         [
             (
                 r["slug"],
@@ -48,6 +53,25 @@ def init_db() -> sqlite3.Connection:
     )
     conn.commit()
     return conn
+
+def add_custom_recipe(conn: sqlite3.Connection, recipe: dict) -> None:
+    conn.execute(
+        "INSERT OR REPLACE INTO recipes VALUES (?,?,?,?,?,?,?,?,?,?,?,1)",
+        (
+            recipe["slug"],
+            recipe.get("category", "kitchen"),
+            recipe.get("concept", "Custom Home Concept"),
+            recipe["dish"],
+            float(recipe["menu_price_usd"]),
+            float(recipe["home_cost_usd"]),
+            int(recipe.get("lead_time_hours", 2)),
+            json.dumps(recipe.get("gear", ["heavy-gauge-cast-iron-skillet"])),
+            json.dumps(recipe["ingredients_g"]),
+            json.dumps(recipe.get("overnight_timeline", [{"t_minus_h": 0, "step": "Cook and plate custom dish", "bot_action": "skillet_sear"}])),
+            json.dumps(recipe.get("swaps", {"gluten_free": "Use GF pantry staples", "dairy_free": "Use olive oil/plant butter", "high_protein": "Increase primary protein by 80g"})),
+        ),
+    )
+    conn.commit()
 
 def build_grababot_payload(conn: sqlite3.Connection, slug: str, diet: str, course_role: str = "single") -> dict:
     row = conn.execute(
@@ -75,8 +99,16 @@ def build_grababot_payload(conn: sqlite3.Connection, slug: str, diet: str, cours
 
 def main() -> None:
     parser = argparse.ArgumentParser(prog="bdestone")
-    parser.add_argument("command", choices=["seed", "list", "bar", "appetizer", "dessert", "seasonal", "prep", "shop", "nutrition", "cart", "grababot", "gear", "stream", "dinner"])
+    parser.add_argument("command", choices=["seed", "list", "bar", "appetizer", "dessert", "seasonal", "prep", "shop", "nutrition", "cart", "grababot", "gear", "stream", "dinner", "add", "serve"])
     parser.add_argument("--slug", default="houstons-french-dip")
+    parser.add_argument("--dish", default="")
+    parser.add_argument("--concept", default="Custom BDEStone Concept")
+    parser.add_argument("--category", choices=["kitchen", "bar", "appetizer", "dessert", "seasonal"], default="kitchen")
+    parser.add_argument("--menu-price", type=float, default=32.0)
+    parser.add_argument("--home-cost", type=float, default=11.5)
+    parser.add_argument("--lead-hours", type=int, default=2)
+    parser.add_argument("--ingredients-json", default="")
+    parser.add_argument("--json-file", default="")
     parser.add_argument("--retailer", choices=["erewhon", "whole_foods", "instacart"], default="erewhon")
     parser.add_argument("--cocktail", default="honor-bar-frozen-screwdriver")
     parser.add_argument("--appetizer", default="hillstone-wood-grilled-globe-artichoke")
@@ -84,6 +116,8 @@ def main() -> None:
     parser.add_argument("--entree", default="hillstone-thai-steak-noodle-salad")
     parser.add_argument("--dessert", default="hillstone-five-nut-brownie")
     parser.add_argument("--diet", choices=["standard", "gluten_free", "dairy_free", "high_protein"], default="standard")
+    parser.add_argument("--http-host", default="127.0.0.1")
+    parser.add_argument("--http-port", type=int, default=8080)
     parser.add_argument("--udp-host", default="127.0.0.1")
     parser.add_argument("--udp-port", type=int, default=5570)
     parser.add_argument("--ws-port", type=int, default=8765)
@@ -92,7 +126,38 @@ def main() -> None:
     args = parser.parse_args()
     conn = init_db()
 
-    if args.command == "gear":
+    if args.command == "add":
+        if args.json_file:
+            recipe = json.loads(Path(args.json_file).read_text(encoding="utf-8"))
+        else:
+            if not args.dish or not args.ingredients_json:
+                raise SystemExit("Provide --json-file OR --slug, --dish, and --ingredients-json")
+            recipe = {
+                "slug": args.slug,
+                "category": args.category,
+                "concept": args.concept,
+                "dish": args.dish,
+                "menu_price_usd": args.menu_price,
+                "home_cost_usd": args.home_cost,
+                "lead_time_hours": args.lead_hours,
+                "ingredients_g": json.loads(args.ingredients_json),
+            }
+        add_custom_recipe(conn, recipe)
+        print(f"Added custom recipe [{recipe['slug']}]: {recipe['dish']}")
+    elif args.command == "serve":
+        conn.close()
+        serve_storefront(
+            conn_factory=init_db,
+            payload_builder=build_grababot_payload,
+            host=args.http_host,
+            port=args.http_port,
+            udp_host=args.udp_host,
+            udp_port=args.udp_port,
+            ws_port=args.ws_port,
+            speed=args.speed,
+        )
+        return
+    elif args.command == "gear":
         print("SophiesBakeries Entry-Level + GrabABot Full Station Gear:")
         for g in GEAR_MANIFEST:
             print(f"  - {g}")
@@ -157,6 +222,7 @@ def main() -> None:
         print(f"Totals: {total_kcal:.0f} kcal | {total_prot:.1f}g Protein | Menu ${menu_total:.2f} -> Home ${home_total:.2f} (Saved ${menu_total - home_total:.2f})")
         if not args.dry_run:
             stream_dinner_batch(courses, udp_host=args.udp_host, udp_port=args.udp_port, ws_port=args.ws_port, speed=args.speed)
+    conn.close()
 
 if __name__ == "__main__":
     main()

@@ -48,3 +48,32 @@ class TestNutritionAndCart(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class TestCustomIngestionAndWeb(unittest.TestCase):
+    def test_custom_recipe_persists_across_reseed(self) -> None:
+        from pathlib import Path
+        from bdestone.cli import add_custom_recipe, init_db
+        tmp_db = Path("test_custom.sqlite")
+        try:
+            conn = init_db(tmp_db)
+            add_custom_recipe(conn, {
+                "slug": "brians-wagyu-tartare",
+                "category": "appetizer",
+                "concept": "BDEStone Reserve",
+                "dish": "A5 Miyazaki Wagyu Tartare & Caviar",
+                "menu_price_usd": 42.0,
+                "home_cost_usd": 18.0,
+                "ingredients_g": {"usda_prime_tenderloin_filet_g": 160, "pasture_egg_yolk_g": 20},
+            })
+            conn.close()
+            conn2 = init_db(tmp_db)
+            row = conn2.execute("SELECT dish, is_custom FROM recipes WHERE slug='brians-wagyu-tartare'").fetchone()
+            conn2.close()
+            self.assertEqual(row, ("A5 Miyazaki Wagyu Tartare & Caviar", 1))
+        finally:
+            tmp_db.unlink(missing_ok=True)
+
+    def test_web_storefront_template(self) -> None:
+        from bdestone.web import HTML_PAGE
+        self.assertIn("BDEStoneRestaurants v1.0.0", HTML_PAGE)
+        self.assertIn("/api/dinner", HTML_PAGE)
