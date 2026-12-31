@@ -5,6 +5,7 @@ from .cart import build_grocery_cart
 from .catalog import APPETIZERS, BEVERAGES, DESSERTS, GEAR_MANIFEST, RECIPES, SEASONALS_AND_SUSHI
 from .nutrition import calculate_nutrition
 from .pairings import recommend_pairing
+from .scheduler import schedule_breaker_loads
 from .standard import HOUSEHOLD_CAPACITY, get_standard_report
 from .stream import stream_dinner_batch, stream_recipe
 from .ticket import write_dinner_batch_tickets, write_station_ticket
@@ -109,11 +110,12 @@ def main() -> None:
     cmds = [
         "seed", "list", "bar", "appetizer", "dessert", "seasonal",
         "prep", "shop", "nutrition", "cart", "grababot", "gear",
-        "standard", "stream", "dinner", "add", "serve", "ticket", "pair",
+        "standard", "schedule", "stream", "dinner", "add", "serve", "ticket", "pair",
     ]
     p.add_argument("command", choices=cmds)
     p.add_argument("--slug", default="houstons-french-dip")
     p.add_argument("--guests", type=int, default=HOUSEHOLD_CAPACITY)
+    p.add_argument("--subpanel-amps", type=int, default=100)
     p.add_argument("--json", action="store_true")
     p.add_argument("--all", action="store_true")
     p.add_argument("--tickets", action="store_true")
@@ -157,6 +159,26 @@ def main() -> None:
                 print(f"  Hardware: {cap['hardware_spec']}")
                 print(f"  Status:   {cap['commercial_existence']}")
                 print(f"  Bots:     {', '.join(cap['grababot_primitives'])}")
+    elif args.command == "schedule":
+        specs = [
+            ("cocktail", args.cocktail),
+            ("appetizer", args.appetizer),
+            ("overnight_bread", args.bread),
+            ("entree", args.entree),
+            ("dessert", args.dessert),
+        ]
+        courses = [build_grababot_payload(conn, s, args.diet, r, guests=args.guests) for r, s in specs]
+        sched = schedule_breaker_loads(courses, subpanel_amps=args.subpanel_amps)
+        if args.json:
+            print(json.dumps(sched, indent=2))
+        else:
+            print(f"=== 240V Subpanel Load-Shedding Schedule ({args.subpanel_amps}A Panel | NEC 80% Limit: {sched['nec_continuous_limit_amps']}A) ===")
+            print(f"Peak L1: {sched['peak_leg_l1_amps']}A | Peak L2: {sched['peak_leg_l2_amps']}A | Shifted Loads: {sched['load_shed_events_shifted']} | Trip Risk: {sched['breaker_trip_risk']}")
+            for w in sched["windows"]:
+                print(f"  T-{w['t_minus_h']:02d}h: {w['total_watts']}W (L1={w['leg_l1_amps']}A, L2={w['leg_l2_amps']}A) | OK={w['within_nec_80pct_limit']}")
+                for t in w["active_tasks"]:
+                    shift_note = f" [SHIFTED from T-{t['load_shed_shifted_from_h']:02d}h]" if t["load_shed_shifted_from_h"] is not None else ""
+                    print(f"    - [{t['course_role'].upper()}] {t['bot_action']} ({t['watts']}W){shift_note}")
     elif args.command == "pair":
         if args.all:
             rows = conn.execute(

@@ -143,3 +143,22 @@ class TestSophiesBakeries8PersonStandard(unittest.TestCase):
             p8["ingredients_g"]["usda_prime_ribeye_roast_g"],
             p1["ingredients_g"]["usda_prime_ribeye_roast_g"] * 8,
         )
+
+class TestBreakerLoadScheduler(unittest.TestCase):
+    def test_load_shedding_prevents_subpanel_overload(self) -> None:
+        from bdestone.cli import build_grababot_payload, init_db
+        from bdestone.scheduler import schedule_breaker_loads
+        conn = init_db()
+        specs = [
+            ("cocktail", "honor-bar-frozen-screwdriver"),
+            ("appetizer", "hillstone-wood-grilled-globe-artichoke"),
+            ("overnight_bread", "sophies-bakery-overnight-brioche-cinnamon-roll"),
+            ("entree", "houstons-french-dip"),
+            ("dessert", "hillstone-five-nut-brownie"),
+        ]
+        courses = [build_grababot_payload(conn, s, "standard", r, guests=8) for r, s in specs]
+        conn.close()
+        tight = schedule_breaker_loads(courses, subpanel_amps=40)
+        self.assertGreaterEqual(tight["load_shed_events_shifted"], 1)
+        normal = schedule_breaker_loads(courses, subpanel_amps=100)
+        self.assertFalse(normal["breaker_trip_risk"])
